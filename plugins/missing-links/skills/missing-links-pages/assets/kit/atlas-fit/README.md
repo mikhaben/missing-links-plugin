@@ -1,0 +1,9 @@
+# atlas-fit: one page, every screen, folded phone first
+The author 3 Dec 2026 (on his phone): "when I open the Samsung Fold 8, everything breaks"; "Same decision card but now you have more real estate".
+- What broke (reproduced 3 Dec on decide-by-storyboard at 840 px wide): the folded one-column layout just stretched; the picture filled the screen and the answers fell below it. No sideways scroll and no lost card in the emulator; the real device may differ.
+- Fix: from 600 px the slide becomes two panes (picture left, sticky; Did you know, question and answer tiles right), so the whole decision fits one open-Fold screen. From 1024 px the same at a reading width. Resize keeps the card by index.
+- Add: paste atlas-fit.js after the deck is drawn, `AtlasFit.init({deck})`. Check: `node fit-check.js <file> [folded] [open] [laptop]`.
+- Sizes: defaults 412x915 / 840x900 / 1280x800 (a folded phone, an open one, a laptop). Screen size is never added to the person's tap rows (privacy).
+- "power pages": fine for his own private pages; never outside (products, public titles, posts, pitches, addresses).
+- v2 (3 Dec 06:02Z, his first real view): the Claude app on the open Fold puts chat left and the page right at about phone width, with an expand button. More room must show MORE: tier2 / tier3 classes and a card list at >= 1024 (START-PACK 20). Fixed: slide grid track and .in box-sizing so the wide view never clips the answer tiles. Dots shrink then scroll, never a second row (his screenshot showed two rows).
+- Test sizes until real ones arrive: `node fit-check.js <file> 412x915 480x900 840x900 940x1100 1280x800`.

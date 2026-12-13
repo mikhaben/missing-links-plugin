@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Missing Links is installed in this session. Its skills are here when the person asks for them, for example \"set up Missing Links\" or a decision they bring.'"
+          }
+        ]
+      }
+    ]
+  }
+}

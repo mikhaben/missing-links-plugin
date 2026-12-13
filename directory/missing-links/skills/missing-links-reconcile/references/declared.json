@@ -1,0 +1,309 @@
+{
+ "schema": "missing-links/declared@1",
+ "plugin": "missing-links",
+ "version": "0.2.6",
+ "made": "2026-12-10",
+ "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives in their storage, recorded in their manifest.json.",
+ "abilities": [
+  {
+   "id": "start",
+   "what": "Read the person's Missing Links first in every chat",
+   "skills": [
+    "missing-links"
+   ],
+   "connectors": [
+    "atlas",
+    "missing-links"
+   ],
+   "probe": "a fresh chat's first tool call is the connector's index or atlas_search, with nothing pasted",
+   "on_missing": "use the missing-links skill's start steps and say the connector is not connected"
+  },
+  {
+   "id": "onboarding",
+   "what": "Run the start-here onboarding as tap cards: ten taps, where the notes live, what you want, radar topics",
+   "skills": [
+    "missing-links"
+   ],
+   "connectors": [],
+   "files": [
+    "skills/missing-links/references/onboarding.md"
+   ],
+   "status": "decided (10 Dec 2026: the seed is its own brand-intelligence/ folder, read first by ingestion)",
+   "probe": "brand-intelligence/seed.md holds up to ten lines and watch.md holds the radar topics",
+   "on_missing": "ask the skipped round when it is first needed"
+  },
+  {
+   "id": "own-library",
+   "what": "The person's own Atlas Library on their computer: installed, licensed, connected, skills placed word for word, filled in waves",
+   "skills": [
+    "missing-links"
+   ],
+   "connectors": [
+    "atlas"
+   ],
+   "files": [
+    "skills/missing-links/references/atlas-setup.md"
+   ],
+   "status": "decided direction (setup installs Atlas, decided 10 Dec); how a founder gets the installer and licence is open",
+   "probe": "atlas_index answers; manifest.json atlas.waves_done lists the waves; three spot searches find what was read",
+   "on_missing": "stop"
+  },
+  {
+   "id": "setup",
+   "what": "Set up the person's record in their own storage",
+   "skills": [
+    "missing-links"
+   ],
+   "connectors": [
+    "storage"
+   ],
+   "probe": "/setup reaches references/setup.md and the record folder holds manifest.json",
+   "on_missing": "stop and ask for the one storage connector"
+  },
+  {
+   "id": "find-missing-link",
+   "what": "Name the one missing link between where they are and the goal",
+   "skills": [
+    "missing-links",
+    "kdd-bisociation",
+    "atlas-gap-discovery",
+    "atlas-context-discovery",
+    "atlas-radar"
+   ],
+   "connectors": [
+    "atlas",
+    "missing-links"
+   ],
+   "probe": "the card names the kind of missing link and a done-when",
+   "on_missing": "ask"
+  },
+  {
+   "id": "decide",
+   "what": "Decide it with their principles and real evidence, with a sealed guess",
+   "skills": [
+    "missing-links",
+    "atlas-decision-storybook"
+   ],
+   "connectors": [],
+   "optional_connectors": [
+    "exa-decisions"
+   ],
+   "calculations": [
+    "skills/missing-links/references/bayes.md"
+   ],
+   "probe": "the code in skills/missing-links/references/bayes.md runs and gives a sealed guess",
+   "on_missing": "stop"
+  },
+  {
+   "id": "check-it-held",
+   "what": "Score the guess of the pick and, at the check date, the guess of the outcome, apart",
+   "skills": [
+    "missing-links"
+   ],
+   "calculations": [
+    "skills/missing-links/references/bayes.md"
+   ],
+   "probe": "two seals per call: card_id and card_id:outcome",
+   "on_missing": "ask",
+   "connectors": []
+  },
+  {
+   "id": "pages",
+   "what": "Build the person's pages in their own Claude",
+   "skills": [
+    "missing-links-pages"
+   ],
+   "probe": "a page built from the design system shows each card with the method",
+   "on_missing": "build by hand from the design system and say the checks did not run",
+   "connectors": []
+  },
+  {
+   "id": "keep-in-step",
+   "what": "Compare this setup with this declaration and fix differences on a yes",
+   "skills": [
+    "missing-links-reconcile"
+   ],
+   "probe": "manifest.json plugin equals this version, and every stop line is IN STEP",
+   "on_missing": "stop",
+   "connectors": []
+  }
+ ],
+ "connectors": {
+  "atlas": {
+   "kind": "connector",
+   "type": "local, written by the Atlas desktop app's Connect on the person's computer; not carried in this plugin",
+   "required": true,
+   "where": "Claude desktop app, Claude Code, Cowork on that computer",
+   "probe": "a tool from the connector named `atlas` (atlas_index) answers and lists the Missing Links skills in order",
+   "on_missing": "stop the jobs that need it, say which, and offer references/atlas-setup.md; on the web or a phone say once that this needs the desktop app",
+   "tools": [
+    "atlas_index",
+    "atlas_search",
+    "atlas_write_instructions"
+   ]
+  },
+  "missing-links": {
+   "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.missinglinks.ai/mcp",
+   "required": false,
+   "sign_in": "per person, on the plugin's Connectors tab",
+   "tools": [
+    "ml_index",
+    "atlas_index",
+    "atlas_search"
+   ],
+   "probe": "a tool from the connector named `missing-links` is in the tool list (the Atlas app's own connector also has atlas_* tools, so a tool name alone does not say which one answered)",
+   "on_missing": "carry on from the record; say once it is one tap to connect"
+  },
+  "exa-decisions": {
+   "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa&login",
+   "required": false,
+   "tools": [
+    "web_search_exa",
+    "web_fetch_exa",
+    "web_search_advanced_exa"
+   ],
+   "probe": "a tool from the connector named `exa-decisions` (web_search_advanced_exa) is in the tool list",
+   "on_missing": "the method works without it; say once at the first call that needs outside evidence"
+  },
+  "storage": {
+   "kind": "connector",
+   "what": "OneDrive or Google Drive, the person's own",
+   "required": true,
+   "probe": "the Missing Links folder with manifest.json opens",
+   "on_missing": "stop and ask for the one storage connector"
+  }
+ },
+ "companions": {},
+ "companions_note": "Other plugins that run beside this one (hooks, a local server) and give an ability. None yet. Each entry: kind companion-plugin, marketplace, where it runs, required, the abilities it gives, probe, on_missing. A companion that only runs in Claude Code or Cowork is never required, because the Claude app's chat does not run hooks.",
+ "skills": [
+  "missing-links",
+  "missing-links-reconcile",
+  "missing-links-pages",
+  "atlas-radar",
+  "kdd-bisociation",
+  "atlas-gap-discovery",
+  "atlas-decision-storybook",
+  "atlas-context-discovery"
+ ],
+ "schedules": [
+  {
+   "name": "Missing Links morning check",
+   "how_often": "daily",
+   "instructions": "Run the morning-check of the Missing Links method (skills/missing-links/references/boot-pack-r5.md section 12). Start cold: read manifest.json and register.md in my Missing Links folder first. Then a drift check: run the missing-links-reconcile skill in report-only mode, comparing this plugin's declared.json (new versions arrive through the plugin marketplace's own sync) with my setup in manifest.json. Put one card on my board for each line that is MISSING or DIFFERENT, with what changed, and change nothing until I say yes. Write only to my board and record. Send, share, buy or connect nothing.",
+   "probe": "manifest.json schedules lists it",
+   "most_important": true,
+   "note": "Was an update check; since the marketplace sync delivers new versions (claude.com/docs/plugins/overview, checked by the gap-round thread 10 Dec), the daily job checks drift between the installed version and the person's setup."
+  },
+  {
+   "name": "Missing Links radar",
+   "how_often": "daily",
+   "instructions": "Run the atlas-radar skill on my open missing links (radar/links.json) and on the topics and names in watch.md in my Missing Links folder, chosen at setup. Start cold: read manifest.json and register.md first. Needs Exa Decisions; if it is not connected, say so in one line and stop. At most three finds. Write only to my radar folder, board and record. Send, share, buy or connect nothing.",
+   "probe": "manifest.json schedules lists it; watch.md has topics",
+   "skills": [
+    "atlas-radar"
+   ]
+  },
+  {
+   "name": "Missing Links look-back",
+   "how_often": "weekly",
+   "instructions": "Run the look-back of the Missing Links method (skills/missing-links/references/boot-pack-r5.md section 12). Start cold: read manifest.json and register.md in my Missing Links folder first. Write only to my board and record. Send, share, buy or connect nothing.",
+   "probe": "manifest.json schedules lists it"
+  }
+ ],
+ "schedules_note": "Verified 10 Dec 2026 (claude.com/docs/cowork/scheduled-tasks): a person creates a scheduled task by describing it in a conversation and pressing Schedule; tasks run in the cloud on paid plans and can use connectors, skills and installed plugins. Nothing documented lets a plugin create one itself, so the plugin declares them and the reconcile skill offers each. Updates: in the Claude app a marketplace added from a GitHub repo (private works once the Claude GitHub App has access) gets new versions with Check for updates or Sync automatically (claude.com/docs/plugins/overview, checked 10 Dec by the gap-round thread). Not checked on Anthropic's site: that a plugin cannot create scheduled tasks; the founder confirms each one.",
+ "pages": {
+  "carried": [
+   "design system (assets/design-system)",
+   "page kit (assets/kit), with an empty pages.json",
+   "the board, decide cards and storyboards, built from the kit"
+  ],
+  "left_out": [
+   "published pages: they belong to the account that published them",
+   "pages filled with the author's own data: his decisions, radar, Atlas Lens, inbox and every review storyboard",
+   "Atlas Search and One inbox: their sample questions and mail addresses are the author's own"
+  ]
+ },
+ "not_inside": [
+  "The Atlas connector entry itself: the Atlas app writes it on Connect, for that one computer. Declared above as required, with its test; the steps are references/atlas-setup.md",
+  "The author's own skills, register, lanes, Lattice and rebuild files: his, not a founder's",
+  "Kit exemplars: example storyboards about the author's own business"
+ ],
+ "retired": [],
+ "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.4 retires nothing on the person's side.",
+ "changes": [
+  "0.2.6: no change to skills, pages or setup in this edition; the repository is public and a directory edition (directory/missing-links) is built from this one without the session hook, the page kit's build code and the tests",
+  "0.2.5: Missing Links is free, the seven-day link and the monthly price are gone, and the rest of the link's words are unchanged (while the page is open: releases, the morning check, incident reports read); the start-of-session notice gives no instruction; no guess from memory of other chats; the voice-recording scripts are out of the plugin; every skill says when it is used and three short skills carry their steps in full; README gains example prompts, privacy, support, troubleshooting and the hosts reached",
+  "0.2.4: no change to skills or pages; the first version released by itself after the founder test, work on develop, founders on main, to show that updates arrive without anyone pressing a button",
+  "0.2.3: stable release line; the person's words in references/words.md; retired list so reconcile can remove what a version drops, on a yes; page kit cleaned (old part copies removed, author's notes neutral); release checks in CI; every service (connector or companion plugin) declares kind, required, the tools skills may call, a probe that names it, and on_missing",
+  "0.2.2: plain wording in place of internal decision labels; nothing else changes",
+  "0.2.1: the onboarding seed moves from me.md to brand-intelligence/, read first by Atlas ingestion",
+  "0.2.0: Missing Links connector; four more skills; the reconcile skill and this declaration; three declared schedules; the page kit and the design system; acceptance tests; the start-here onboarding spelled out as steps (references/onboarding.md); first radar run before the first link; atlas-radar skill (from the gap-round thread); the daily morning check is a drift check; Atlas on the person's computer as a required, tested part with setup steps (atlas-setup.md)",
+  "0.1.1: /setup fixed, Exa tool named, hardened Bayes core, pick and outcome sealed apart, start-of-session reminder"
+ ],
+ "files_sha256": {
+  ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
+  ".claude-plugin/plugin.json": "bf8d53505cff3f9752d2185133d1accb1a738f25caa416ccfa1987cf99d7e105",
+  ".mcp.json": "d7d53d6fdee3a4a11dc1c0e822c6ca12be2df2c060731a06bfa07e8989367e8c",
+  "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
+  "README.md": "a29f0dc27d811e913bfe76a4574c4b7b123243bb518ea1eb2a665d8489a6befd",
+  "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",
+  "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
+  "skills/atlas-context-discovery/README.md": "a8866347d7594332885fc54624f9639fc118d50cd788368ed0deea5467bb7b16",
+  "skills/atlas-context-discovery/SKILL.md": "afd436ad225e3bbb364c57d91d9cc64a4c60609357d5a8c67ff8f7a3fc758550",
+  "skills/atlas-context-discovery/TESTS.txt": "1452a080de3fa05fc7c5720e520b4d7133d95aa297d7135159f3e708328d93f8",
+  "skills/atlas-decision-storybook/SKILL.md": "a78ae1f8728cd60c03f2a19b689d7c15fe45575d89eb820283b49ee744b2f439",
+  "skills/atlas-decision-storybook/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
+  "skills/atlas-gap-discovery/SKILL.md": "54ba62769787aa0f357a8f0d9e4d8d4b401e19014330a6ce3ad263909820b389",
+  "skills/atlas-gap-discovery/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
+  "skills/atlas-radar/SKILL.md": "91325a8ff6315f29f3dae9059e090def55193c5b8cf66aeed2137bc5b34b0596",
+  "skills/kdd-bisociation/SKILL.md": "4e481c039c4a0f2606c5b186d9ca53666715e90b236d3aed28ff1168d76b25b4",
+  "skills/missing-links/SKILL.md": "6eb273fc725c753a343517eaa36dfdfef236593a1190e166076a6f091417bc1b",
+  "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
+  "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
+  "skills/missing-links/references/bayes.md": "ae7541efbedd3ce8bd4a0f7b430a6390835079abd64d13c122011f4128952fbe",
+  "skills/missing-links/references/boot-pack-r5.md": "f4a077af0a2ce61ba9c50eaf4775079681ad78abc8cba7002ee90fe1979c53d9",
+  "skills/missing-links/references/onboarding.md": "45e9dfd47984132797909d70171354caf1c96605e0bbe5cb58262b28b8a43716",
+  "skills/missing-links/references/plain-words.md": "05d7f80ac8c5291e7d82a0f81843a1932f8713e957c78675b4081c5e0b57c1ea",
+  "skills/missing-links/references/report.md": "7041a413e686b106b6c17dd0372a9bf0104d1dc53c456de024c1e30dda9881b6",
+  "skills/missing-links/references/setup.md": "8b13609e5cf04640d03dcbcca7629ed7a91aaa432b776b8f755847e874f9ee0f",
+  "skills/missing-links/references/words.md": "51cb92fb2d5d3faf19a9604ed3b87b1ef78c9f52933d6fe2fcb45f2c1b2e3494",
+  "skills/missing-links-pages/SKILL.md": "53c6c33afcadf078f0a76b2fb4ab171caf57af48eac095852b9a8a9efaeadb21",
+  "skills/missing-links-pages/assets/design-system/README.md": "6254ca40e283aab48827139fbc4a3f3fa46702c5d2bd1739e41b027ae27678a2",
+  "skills/missing-links-pages/assets/design-system/assets/Logos/README.md": "cb32a876d3bd03d79b7c6b5c6e7026aefeb08aaa64e1a756b2741ee728b426ec",
+  "skills/missing-links-pages/assets/design-system/assets/StartHere/README.md": "91194ac0d842540313fcfefdd39ac87c8c487fbbf054404e978c2ec6556d12da",
+  "skills/missing-links-pages/assets/design-system/assets/StartHere/boot-pack.md": "f4a077af0a2ce61ba9c50eaf4775079681ad78abc8cba7002ee90fe1979c53d9",
+  "skills/missing-links-pages/assets/design-system/assets/StartHere/start-here.json": "01a0f0b8fe19a4819cbf6d6c2a1e79043a330b6855f933d2d4fe95631c0e3a17",
+  "skills/missing-links-pages/assets/design-system/components/Button/README.md": "778e1e90da90f12f07197575bfcbd60373b25de59de4e27a29f02ebfdda7d074",
+  "skills/missing-links-pages/assets/design-system/components/Card/README.md": "5ed647d09526122987dc231f77b309d1047c4cfd6ad75b0f0d88744a095936c4",
+  "skills/missing-links-pages/assets/design-system/components/Chip/README.md": "a6ba9ea2cebe966de06f500b3d1b00a8049bd5884d0bf5a26d56aa68176f5350",
+  "skills/missing-links-pages/assets/design-system/components/DecideCard/README.md": "8c6963a24f6675bff9163a77c838da88606b61f578339c1968aa25b35de801cc",
+  "skills/missing-links-pages/assets/design-system/components/Deck/README.md": "71de86ad685e7c5751701d3a240da0b549220b29de6a175e481f1aa9d1d0d65b",
+  "skills/missing-links-pages/assets/design-system/components/Drawing/README.md": "d00f04dcea9b9f2cbd518630fff00671e811daa249d18c0da2b671824fa593ba",
+  "skills/missing-links-pages/assets/design-system/components/Field/README.md": "b32432cde88a7b3c46e1eec78f3e523b3fbf5176b0485fce4be210153eed1b73",
+  "skills/missing-links-pages/assets/design-system/components/KindBand/README.md": "6f5fd24fa66664ee0c4e11b8a75b599ab6edd60cd16515ed096cb0860492bf97",
+  "skills/missing-links-pages/assets/design-system/components/Mark/README.md": "cd5943af737b8b7f6a0bd1cdd285117a61cc0bdc52a7d8f0e015f058179c7ef6",
+  "skills/missing-links-pages/assets/design-system/components/Receipt/README.md": "6b404247439aceafc25c7318bb68e7e6d86ec993a3190a64a1bec12ad8c5feea",
+  "skills/missing-links-pages/assets/design-system/components/TabBar/README.md": "b1ce9d2d7647654f3599a87e91ecaf1339d39e495052cd793731c16484e025d3",
+  "skills/missing-links-pages/assets/design-system/components/TopBand/README.md": "38431e00755a1e31d0cbe61bedbf90e59e7c7e910e190f91584a1be7b1abbafd",
+  "skills/missing-links-pages/assets/design-system/components/bundle-css.md": "bfc265ae3cd5ab296487cf17dba6abe8a007cf73bf2efa99155586b0456c7dae",
+  "skills/missing-links-pages/assets/design-system/design-system.json": "666d0a9ac2758b2bfbd1da8c6c2c257bd37cf8f2989f0795f8de2d880ff80f6d",
+  "skills/missing-links-pages/assets/design-system/guides/1-cards.md": "0d459c73710b51cb89c9c7bfffd57475b8c3084460b24f103771797694630feb",
+  "skills/missing-links-pages/assets/design-system/guides/2-the-person.md": "63c3c96ac52149f871284b668db12b0336b5c531bda8f2923e74f416b1a5a6cf",
+  "skills/missing-links-pages/assets/design-system/guides/3-the-lattice.md": "11f0190773e263c4bb047fd18c2b9aa6bb5b9eca178ebb502cc3964c51598853",
+  "skills/missing-links-pages/assets/design-system/guides/4-the-buttons.md": "09d18045f82b82dfd13389016615034b99075fd380814a1f5687f28226271c80",
+  "skills/missing-links-pages/assets/design-system/guides/5-start-here.md": "7b893dd8c51fb8b1bfdb218910208f1d718c02ab022fc39c6819f2c02fbc2191",
+  "skills/missing-links-pages/assets/design-system/tokens.json": "045c3762422fa688a34f4f0501b047c25b15d05362a8de234ecb96bd95ade71a",
+  "skills/missing-links-pages/assets/kit/START-PACK.md": "5bee2f5018ffb1146a0389e57cb3eab737bf3c312bb8fdc8ca35f6c24d3abade",
+  "skills/missing-links-pages/assets/kit/house-kit/DECISION-CARD.md": "01baf03bea36bf581a3b88ecf4f58230a9b9878623a3ea87b25425a773e58441",
+  "skills/missing-links-pages/assets/kit/house-kit/EXEMPLARS.md": "61d6b9b54fb8aaf84ad369e36983dd3ad7c6e4426526c1a807fcaca008ce24f0",
+  "skills/missing-links-pages/assets/kit/house-kit/ROUNDS.md": "e643519a58d19e1135ff95e73c596a9adc89a5aca02d701d91f38b6330054128",
+  "skills/missing-links-pages/assets/kit/house-kit/SEND.md": "ec1376e195a9c723c3e8598f587bfc429e3a4680a65c56bfa48d3cfe627e08b7",
+  "skills/missing-links-pages/assets/kit/house-kit/polish-rubric.md": "0e02b5d3a12a0b7f27cdc536dab5a5da0654b8309670a30dc23efe3f97800ebd",
+  "skills/missing-links-pages/assets/kit/storyboard/pages.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "skills/missing-links-reconcile/SKILL.md": "a9d2a43551e5ebed1fb622e183a53ed3dd6e468325949d452e2254fcd28bb0ce"
+ }
+}

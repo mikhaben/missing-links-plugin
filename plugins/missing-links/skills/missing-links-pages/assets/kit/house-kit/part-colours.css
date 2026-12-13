@@ -1,0 +1,11 @@
+/* part-colours v1 (kit/house-kit/part-colours.css). Paste into the page <style> after the template's :root.
+   The author tapped A, 3 Dec 2026 04:20Z: "Colour on every page: keep the hand-drawn ink, add a colour per part".
+   His 02:59Z words: "I do kind of like the colours of this one. Our parchment thing can be a little bit dry".
+   Ink, parchment, seal stay. Each part (stage, lever, layer) gets one colour: stroke in the colour, fill at 13%.
+   Source: working/kit/projection/storyboard.html (Atlas Projection System v18). */
+:root{--c0:#b9791b;--c1:#2f6fb5;--c2:#7b4bb3;--c3:#1f8a80;--c4:#cf6f22;--c5:#4b57c2;--c6:#3a8a46;--ce:#8a4f9e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c0:#e6b055;--c1:#79abe8;--c2:#b693e6;--c3:#5ccabe;--c4:#f0a05e;--c5:#949cf0;--c6:#86cf8f;--ce:#d39be3}}
+:root[data-theme="dark"]{--c0:#e6b055;--c1:#79abe8;--c2:#b693e6;--c3:#5ccabe;--c4:#f0a05e;--c5:#949cf0;--c6:#86cf8f;--ce:#d39be3}
+/* --c0 = his input (gold); --c1..--c6 = parts in order; --ce = extra. Use: <div class="part" style="--pc:var(--c2)"> */
+.part{border:2px solid var(--pc,var(--ink));background:color-mix(in srgb,var(--pc,var(--ink)) 13%,transparent);border-radius:12px}
+.part-ink{stroke:var(--pc,var(--ink))}

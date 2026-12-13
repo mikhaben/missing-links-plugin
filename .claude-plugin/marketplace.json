@@ -1,0 +1,17 @@
+{
+  "name": "missing-links",
+  "owner": {
+    "name": "Sami Mian"
+  },
+  "metadata": {
+    "description": "Missing Links: find the one missing link between where you are and a goal, decide it with your own principles and real evidence, and check later whether it held."
+  },
+  "plugins": [
+    {
+      "name": "missing-links",
+      "source": "./plugins/missing-links",
+      "category": "productivity",
+      "description": "The Missing Links method, its connectors, onboarding, page kit, design system, radar and a reconcile skill that keeps your setup in step."
+    }
+  ]
+}

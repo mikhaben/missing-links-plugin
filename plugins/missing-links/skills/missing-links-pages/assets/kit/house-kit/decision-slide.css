@@ -1,0 +1,17 @@
+/* decision-slide v1 (kit/house-kit/decision-slide.css), from exemplars/decide-by-storyboard.html (the author approved 3 Dec 05:20Z; 05:15Z asked to 'lock that sort of formatting'). Needs part-colours.css. JS: copy tapHtml() and slideHtml() from that exemplar. */
+.dyk{display:grid;gap:3px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c3) 12%,var(--card));border:1.5px solid var(--c3)}
+.dyk p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.dyk .dykh{display:flex;align-items:center;gap:6px;font:400 15px/1.2 var(--display);color:var(--c3)}
+.dyk .bulb{width:18px;height:18px;fill:none;stroke:var(--c3);stroke-width:1.8;stroke-linecap:round}
+.q{margin:4px 0 0;font:400 18px/1.2 var(--display);color:var(--ink);text-wrap:balance}
+.tap.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tap.picks button.pick{display:grid;gap:2px;justify-items:center;align-content:start;padding:8px 6px 9px;border-radius:16px;border:1.5px solid var(--rule);background:var(--card);position:relative;text-align:center;min-width:0}
+.tap.picks button.pick svg{width:100%;max-width:150px;height:auto;display:block}
+.tap.picks button.pick .pl{font:700 13px/1.25 var(--text);color:var(--ink)}
+.tap.picks button.pick .pl b{color:var(--ink2);margin-right:2px}
+.tap.picks button.rec{border-color:var(--ok);border-width:2px}
+.tap.picks .badge{position:absolute;top:6px;right:8px;font:700 9.5px var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.tap.picks button.pick.on{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok);color:var(--ink)}
+.tap.picks button.pick.on .pl,.tap.picks button.pick.on .pl b{color:var(--ink)}
+.tap.picks button.c.on{background:color-mix(in srgb,var(--gold) 18%,var(--card));border-color:var(--gold)}
+</style>

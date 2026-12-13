@@ -1,0 +1,140 @@
+# Missing Links
+
+Missing Links helps you find the one missing link between where you are and a goal you care about. You then decide it with your own principles and real evidence, and check later whether the decision held. Everything is set up in your own Claude and your own storage. The author cannot see your record.
+
+## How to use it
+
+Install it one of two ways. Both give you the released plugin: a new version reaches you only after it has passed a test run as a new founder.
+
+- **Claude app (claude.ai, desktop, Cowork):** Customize > Plugins > Add > Add marketplace, enter `missinglinks-ai/missing-links-plugin`, connect GitHub if it asks, then add **Missing Links**. Or, if you were sent a zip: Customize > Plugins > Add > Upload plugin, and choose the zip.
+- **Claude Code:** `/plugin marketplace add missinglinks-ai/missing-links-plugin`, then `/plugin install missing-links@missing-links`. Without a GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` first.
+
+Then:
+
+1. Start a chat (inside a project if you like) and say: **set up Missing Links**. If you already know where your notes are, say that too, for example "my notes and incident reports are in OneDrive".
+2. Claude connects your storage if it isn't connected yet, shows you everything it will set up on one card, and waits for your yes. It reads only what you point it to. Then it brings your first missing link to a board page in your account.
+
+The words you can use with it are in `skills/missing-links/references/words.md`, for example "find the missing links", "show me the decision card" and "run radar".
+
+After that, just bring any decision, choice or stuck goal to Claude. The method is always on hand, because this plugin carries it.
+
+## Example prompts
+
+- "Set up Missing Links. My notes are in OneDrive."
+- "Find the missing links in my plan to hire a first salesperson."
+- "Show me the decision card for choosing between the two suppliers, with the odds in plain words."
+- "Run radar."
+- "Is my Missing Links up to date?"
+
+## What it costs
+
+Nothing. Missing Links is free for good, and nothing of yours is locked. The Atlas desktop app described further down is a separate product with its own licence.
+
+## What's included: connectors, skills, commands, hooks
+
+- **Connectors** (on this plugin's Connectors tab; each person signs in with their own account):
+  - **Missing Links** (`https://mcp.missinglinks.ai/mcp`): your own Library. Claude searches it before asking you about yourself. Sign-in is per person, so nobody sees anyone else's Library.
+  - **Exa Decisions** (optional): typed probabilities from web evidence, used as one source among others. It needs an Exa sign-in.
+- **Skills**:
+  - **missing-links**: the method, the record format and the cards (boot pack r5), the setup in as few taps as possible, incident reports (only after your yes), and plain-word odds.
+  - **kdd-bisociation**: finds links between two areas nobody has connected, and tests each one.
+  - **atlas-gap-discovery**: when the gap is a capability, looks for an existing template before anything is built.
+  - **atlas-decision-storybook**: walks a big choice through, then carries out and keeps what you approved.
+  - **atlas-context-discovery**: when one fact is missing, finds it just in time, with your consent.
+  - **atlas-radar**: the radar. It looks for what would close each open missing link, has Exa Decisions score every find, and shows at most three a day.
+  - **missing-links-pages**: builds your pages (the board, decision cards) in your own Claude, from the page kit and the Missing Links design system carried here.
+  - **missing-links-reconcile**: keeps your setup in step with this plugin. It compares what this version declares with your setup, shows each difference, and fixes it on your yes.
+- **Onboarding**: the start-here journey, spelled out as tap cards in chat (`skills/missing-links/references/onboarding.md`): ten taps about how you like things, where your notes live, what you want, and your radar topics. Skip any round.
+- **Schedules, declared**: a morning check (daily, including whether your setup has drifted from this version; new versions arrive through the plugin's own update sync), the radar (daily) and a look-back (weekly). A plugin can't create scheduled tasks itself, so your Claude offers each one word for word and you press Schedule.
+- **Commands**: `/setup` runs the setup.
+- **Hooks**: one, at the start of a session in Cowork and Claude Code. It prints a single line saying the plugin is installed. It gives Claude no instruction and calls nothing. Claude picks skills by their descriptions: most start when you ask, and the main one is also used at the start of a chat when you keep a Missing Links record.
+- **Checks**: `skills/missing-links-reconcile/references/declared.json` is this version's declared state: each ability with its test, the connectors, skills, schedules, pages, and the fingerprint of every file. `tests/regression.py` runs the 18 acceptance tests on the probability code.
+
+**Atlas on your computer.** Missing Links runs on your own Atlas Library. Setup walks you through it (`skills/missing-links/references/atlas-setup.md`): install the Atlas desktop app, enter its licence, press Connect so Atlas adds its own connector to Claude, then Claude places the method's skills and fills your Library in waves, after your yes. This needs the Claude desktop app, Claude Code or Cowork on that computer. The connector entry itself isn't in this plugin, because Atlas writes it for your computer when you press Connect; the plugin checks that it is there and stops the jobs that need it if it isn't.
+
+**Your Library is yours.** Atlas is designed to turn your documents into a linked, sourced wiki in a folder you own: your material, linked Markdown pages, evidence records for the statements on those pages, your AI instructions and a history of the changes Atlas made. The aim is that you can take it to any AI tool that can read the files in a folder. That has not been tested end to end yet (`skills/missing-links/references/atlas-library.md`).
+
+Not inside:
+- Published pages. A page lives in the account that made it, so your Claude builds yours from the kit.
+- Anything of the author's own: his record, notes, decisions, principles library, pages and example cards.
+
+## Privacy and your data
+
+- Your record lives in a folder named "Missing Links" in your own storage (for example OneDrive). Your Claude writes it after your yes.
+- Nothing is sent to the author unless you say yes to incident reports. Those go to a folder in your own storage that you share. They never include your notes, your record, other people's names, or keys.
+- The Missing Links connector reads and searches your own Library after you sign in to it. It never reaches anyone else's.
+- If you connect Exa Decisions, the questions for a decision are sent to Exa as web searches.
+- Nothing is sent, shared, bought or connected without your yes for that one thing.
+- The plugin does not read Claude's memory or your other chats. It works from what you say in the chat you are in and from the files you point it to.
+- The plugin's own files carry no tracking code. Setup counts your taps only to tell you the number.
+- Hosts the plugin reaches, and nothing else: `mcp.missinglinks.ai` (the Missing Links connector, after you sign in), `mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude's own directory), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
+- A written privacy policy is not published yet. This section covers what the plugin does on your side.
+
+## Support
+
+- In any chat, say "report a problem with Missing Links". If you agreed to incident reports at setup, Claude writes the report into your reports folder and shows you what it wrote. If you did not, it writes nothing until you say yes.
+- Reports go to a folder in your own storage that you share. Receipts that show a report was read are not running yet.
+
+## Troubleshooting
+
+- **"Set up Missing Links" does nothing.** Check that the plugin is added and switched on (Customize > Plugins), then start a new chat.
+- **The Missing Links connector shows no tools.** Open the plugin's Connectors tab and sign in. The method still works from your record without it.
+- **A page looks plain.** The two typefaces come from Google Fonts. Where they cannot load, the page uses your device's own and everything else works.
+- **A scheduled check did not run.** A plugin cannot create a schedule by itself. Say "check my setup" and Claude offers each schedule again for you to press Schedule.
+- **Your setup seems out of step with a new version.** Say "is my Missing Links up to date".
+
+## What changed in 0.2.6 (13 Dec 2026)
+
+- Nothing changes in this edition's skills, pages or setup.
+- The repository is public. A second edition, `directory/missing-links`, is built from this one for Claude's plugin directory. It has the same skills, command and connectors, without the session hook, the page kit's build code and the tests, which the directory accepts only from verified publishers.
+
+## What changed in 0.2.5 (12 Dec 2026)
+
+- Missing Links is free. The seven-day link and the monthly price are gone from the method, the onboarding and the start-here text. Everything else the link said is unchanged: while the page is open, new releases reach you, the morning check keeps your setup in step, and incident reports are read.
+- The start-of-session line no longer tells Claude what to do. Claude picks each skill by the skill's own description.
+- Claude no longer guesses your preferences from its memory of other chats. It asks, or offers a guess from what you said in the chat you are in.
+- The scripts that recorded a voice for storyboard pages are no longer part of the plugin. Pages still read aloud with the speaker in the top bar wherever the viewer has a live voice.
+- Every skill says when it is used, and three short skills now carry their steps and guardrails in full.
+- This README gains example prompts, support, troubleshooting, and the list of hosts the plugin reaches.
+
+## What changed in 0.2.4 (11 Dec 2026)
+
+- Nothing you use changes. This is the first version released by itself after the founder test, to show that new versions reach you without anyone pressing a button.
+
+## What changed in 0.2.3 (11 Dec 2026)
+
+- A stable release line: you get a new version only when one is released (see "Use it").
+- Your words for the system, in one place (`references/words.md`), and what each one does.
+- Keeping your setup in step can now also remove what a new version drops (`retired` in the declared state), on your yes.
+- The page kit is cleaner: old copies of its parts are gone, and its notes no longer name the author or his own setup.
+- Each service the plugin uses (Atlas, the Missing Links connector, Exa, your storage) is declared once: what it gives, how to tell it is connected, and what happens when it is not.
+- The plugin's licence is now FSL-1.1-ALv2: source-available, and each version becomes Apache 2.0 two years after release (LICENSE).
+- Every change to the plugin is checked before release: the plugin validates, every file's fingerprint matches, and the probability tests pass.
+
+## What changed in 0.2.2 (10 Dec 2026)
+
+- Plain wording in place of internal decision labels in the onboarding notes and the page kit. Nothing else changes.
+
+## What changed in 0.2.1 (10 Dec 2026)
+
+- Your onboarding taps now become a brand intelligence folder in your Missing Links folder. Ingestion reads it first, and every card is checked against it.
+
+## What changed in 0.2.0 (10 Dec 2026)
+
+- Adds the Missing Links connector, five more skills (including the radar) and the acceptance tests.
+- Adds the page kit and the design system (missing-links-pages), and the declared state with its reconcile skill (missing-links-reconcile).
+- Spells out the start-here onboarding as steps, and runs the radar once before the first missing link.
+- Declares three schedules for you to confirm.
+- Adds Atlas on your computer as a required part, with its setup steps and a check.
+- The start-of-chat steps read your Missing Links Library first when the connector is connected.
+
+## What changed in 0.1.1 (10 Dec 2026)
+
+- `/setup` now runs the missing-links skill's own setup. In 0.1.0 it named a skill that wasn't in the plugin.
+- The skill names the Exa tool it calls (`web_search_advanced_exa` with typed questions) and keeps a `score` answer out of the sealed guess.
+- `scripts/bayes.py` is the hardened version: it passes all 18 acceptance tests and refuses bad input instead of turning it into a number.
+- The guess of your pick and the guess of whether the decision held are sealed and scored apart.
+- A session-start hook (Cowork and Claude Code only) reminds Claude to read your Missing Links first.
+- The build cache folder is no longer in the zip.
+
+Release: plugin 0.2.6, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.
