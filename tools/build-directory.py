@@ -50,6 +50,12 @@ SWAPS = {
     'skills/missing-links/SKILL.md': [
         ('- **The sealed guess.** Use `scripts/bayes.py`:',
          '- **The sealed guess.** Use the code in `references/bayes.md` (save it as `bayes.py` and run it with your code tool):'),
+        ('`exa-decisions` connector', '`Exa` connector (Exa\'s own, from Claude\'s directory)'),
+        ("If the Exa Decisions connector is connected (this plugin's Connectors tab)",
+         "If Exa's own connector is connected (added from Claude's connector directory)"),
+    ],
+    'skills/atlas-radar/SKILL.md': [
+        ('`exa-decisions` connector', '`Exa` connector (Exa\'s own, from Claude\'s directory)'),
     ],
     'skills/missing-links-pages/SKILL.md': [
         ("- `assets/kit/`: the page kit. `storyboard/build.js` builds a page from one content file and runs every check (`house-kit/check.js`, `atlas-fit/fit-check.js`); `storyboard/compose.js` builds one from a list of cards; `storyboard/starter-content.js` is the blank to fill. `house-kit/DECISION-CARD.md` and `START-PACK.md` hold the rules each card must meet. `storyboard/pages.json` starts empty: it fills with this person's own pages.\n- `assets/kit-tools/`: two helpers the kit's notes name.\n",
@@ -68,6 +74,10 @@ SWAPS = {
         ('`tests/regression.py` runs the 18 acceptance tests on the probability code.',
          'The 18 acceptance tests on the probability code (`references/bayes.md`) run in the marketplace edition.'),
         ('## What\'s included: connectors, skills, commands, hooks', '## What\'s included: connectors, skills, commands'),
+        ('  - **Exa Decisions** (optional): typed probabilities from web evidence, used as one source among others. It needs an Exa sign-in.',
+         '  - **Exa** (optional): typed probabilities from web evidence, used as one source among others. This edition does not carry it: add Exa\'s own connector from Claude\'s connector directory.'),
+        ('`mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude\'s own directory)',
+         '`mcp.exa.ai` (only if you add Exa\'s own connector from Claude\'s directory)'),
     ],
     DECLARED: [
         ('"probe": "python3 -I tests/regression.py skills/missing-links/scripts/bayes.py: 18 of 18"',
@@ -142,8 +152,17 @@ def build(dest):
     pj['privacyPolicyUrl'] = PRIVACY_URL
     manifest.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
     shutil.copyfile(ICON, dest / '.claude-plugin' / 'icon.png')
+    # Exa: the directory lists Exa's own connector, so this edition points to it instead of carrying its own copy.
+    mcp = dest / '.mcp.json'
+    servers = json.loads(mcp.read_text())
+    servers['mcpServers'].pop('exa-decisions')
+    mcp.write_text(json.dumps(servers, indent=2, ensure_ascii=False) + '\n')
     declared = dest / DECLARED
     d = json.loads(declared.read_text())
+    exa = d['connectors']['exa-decisions']
+    exa.pop('url'); exa.pop('type', None)
+    exa['what'] = "Exa's own connector, added from Claude's connector directory"
+    exa['probe'] = 'web_search_advanced_exa is in the tool list'
     d['files_sha256'] = {
         q.relative_to(dest).as_posix(): hashlib.sha256(q.read_bytes()).hexdigest()
         for q in sorted(dest.rglob('*')) if q.is_file() and q.relative_to(dest).as_posix() != DECLARED}

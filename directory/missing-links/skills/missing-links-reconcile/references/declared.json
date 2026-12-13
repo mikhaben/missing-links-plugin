@@ -158,16 +158,15 @@
   },
   "exa-decisions": {
    "kind": "connector",
-   "type": "http",
-   "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa&login",
    "required": false,
    "tools": [
     "web_search_exa",
     "web_fetch_exa",
     "web_search_advanced_exa"
    ],
-   "probe": "a tool from the connector named `exa-decisions` (web_search_advanced_exa) is in the tool list",
-   "on_missing": "the method works without it; say once at the first call that needs outside evidence"
+   "probe": "web_search_advanced_exa is in the tool list",
+   "on_missing": "the method works without it; say once at the first call that needs outside evidence",
+   "what": "Exa's own connector, added from Claude's connector directory"
   },
   "storage": {
    "kind": "connector",
@@ -247,9 +246,9 @@
  "files_sha256": {
   ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
   ".claude-plugin/plugin.json": "bf8d53505cff3f9752d2185133d1accb1a738f25caa416ccfa1987cf99d7e105",
-  ".mcp.json": "d7d53d6fdee3a4a11dc1c0e822c6ca12be2df2c060731a06bfa07e8989367e8c",
+  ".mcp.json": "d6101e0254bc8af5e4335d658e9541d633e9ac8b796a00de2bee60d5f16ceaaa",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "a29f0dc27d811e913bfe76a4574c4b7b123243bb518ea1eb2a665d8489a6befd",
+  "README.md": "9a31c9aa95c249fb235b8f265bb10d55289ec453369c8e70f98a46234f6b4033",
   "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
   "skills/atlas-context-discovery/README.md": "a8866347d7594332885fc54624f9639fc118d50cd788368ed0deea5467bb7b16",
@@ -259,9 +258,9 @@
   "skills/atlas-decision-storybook/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
   "skills/atlas-gap-discovery/SKILL.md": "54ba62769787aa0f357a8f0d9e4d8d4b401e19014330a6ce3ad263909820b389",
   "skills/atlas-gap-discovery/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
-  "skills/atlas-radar/SKILL.md": "91325a8ff6315f29f3dae9059e090def55193c5b8cf66aeed2137bc5b34b0596",
+  "skills/atlas-radar/SKILL.md": "e6597ac997839ac3ab1e06aa3c6345256cdbf3270c31f5e838b3f0f360d832ad",
   "skills/kdd-bisociation/SKILL.md": "4e481c039c4a0f2606c5b186d9ca53666715e90b236d3aed28ff1168d76b25b4",
-  "skills/missing-links/SKILL.md": "6eb273fc725c753a343517eaa36dfdfef236593a1190e166076a6f091417bc1b",
+  "skills/missing-links/SKILL.md": "02193c751c08e66555888bcdb720c34610eb9fccd68dce6334f19cbcf7092b7a",
   "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
   "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
   "skills/missing-links/references/bayes.md": "ae7541efbedd3ce8bd4a0f7b430a6390835079abd64d13c122011f4128952fbe",
