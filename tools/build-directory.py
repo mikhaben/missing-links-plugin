@@ -38,7 +38,8 @@ CSS_SRC = 'skills/missing-links-pages/assets/design-system/components/bundle.css
 CSS_MD = 'skills/missing-links-pages/assets/design-system/components/bundle-css.md'
 
 EDITION_NOTE = (
-    '> **Directory edition.** The same skills, command and connectors as the marketplace edition, '
+    '> **Directory edition.** The same skills and command as the marketplace edition, without its two connectors '
+    '(the Missing Links connector is added here once anyone can sign in to it; Exa is in Claude\'s own connector directory) and '
     'without three things the Claude directory accepts only from verified publishers: the one-line '
     'session hook, the page kit\'s build code (Node) and the Python tests. Pages are built from the '
     'design system and the card rules carried here. For the build checks, add the marketplace '
@@ -78,6 +79,13 @@ SWAPS = {
          '  - **Exa** (optional): typed probabilities from web evidence, used as one source among others. This edition does not carry it: add Exa\'s own connector from Claude\'s connector directory.'),
         ('`mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude\'s own directory)',
          '`mcp.exa.ai` (only if you add Exa\'s own connector from Claude\'s directory)'),
+        ("- **Connectors** (on this plugin's Connectors tab; each person signs in with their own account):",
+         "- **Connectors** (not carried in this edition; see the note at the top):"),
+        ('  - **Missing Links** (`https://mcp.missinglinks.ai/mcp`): your own Library.',
+         '  - **Missing Links** (marketplace edition only, for now): your own Library.'),
+        ('`mcp.missinglinks.ai` (the Missing Links connector, after you sign in), ', ''),
+        ('- **The Missing Links connector shows no tools.** Open the plugin\'s Connectors tab and sign in. The method still works from your record without it.',
+         '- **No Missing Links connector.** This edition does not carry it yet. The method works from your record without it.'),
     ],
     DECLARED: [
         ('"probe": "python3 -I tests/regression.py skills/missing-links/scripts/bayes.py: 18 of 18"',
@@ -153,16 +161,18 @@ def build(dest):
     manifest.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
     shutil.copyfile(ICON, dest / '.claude-plugin' / 'icon.png')
     # Exa: the directory lists Exa's own connector, so this edition points to it instead of carrying its own copy.
-    mcp = dest / '.mcp.json'
-    servers = json.loads(mcp.read_text())
-    servers['mcpServers'].pop('exa-decisions')
-    mcp.write_text(json.dumps(servers, indent=2, ensure_ascii=False) + '\n')
+    # The Missing Links connector's sign-in is not open to everyone yet, so this edition carries no MCP server (owner's pick, 13 Dec 2026).
+    (dest / '.mcp.json').unlink()
     declared = dest / DECLARED
     d = json.loads(declared.read_text())
     exa = d['connectors']['exa-decisions']
     exa.pop('url'); exa.pop('type', None)
     exa['what'] = "Exa's own connector, added from Claude's connector directory"
     exa['probe'] = 'web_search_advanced_exa is in the tool list'
+    ml = d['connectors']['missing-links']
+    for k in ('url', 'type', 'sign_in'):
+        ml.pop(k, None)
+    ml['what'] = 'the Missing Links connector: in the marketplace edition only, until anyone can sign in to it'
     d['files_sha256'] = {
         q.relative_to(dest).as_posix(): hashlib.sha256(q.read_bytes()).hexdigest()
         for q in sorted(dest.rglob('*')) if q.is_file() and q.relative_to(dest).as_posix() != DECLARED}
