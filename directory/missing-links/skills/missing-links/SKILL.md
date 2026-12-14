@@ -5,7 +5,7 @@ description: "Use when the person says \"set up Missing Links\" (or start or ins
 
 # Missing Links
 
-**Tools:** `atlas` connector, `missing-links` connector, `storage` connector, `exa-decisions` connector, `web_search_advanced_exa` and `Bash`.
+**Tools:** `atlas` connector, `missing-links` connector, `storage` connector, `Exa` connector (Exa's own, from Claude's directory), `web_search_advanced_exa` and `Bash`.
 
 Missing Links finds the one missing link between where a person is and a goal, decides it with their own principles and real evidence, and checks later whether it held.
 
@@ -38,7 +38,7 @@ Where this skill and the pack differ, this skill wins. The differences are liste
 - **Two lenses on every call, when they apply:**
   - **What most others do.** Ask what share of comparable people or companies take each option. Say plainly on the card whether the person's lean goes with the crowd or against it. Neither is right by default: they may follow the crowd where it is not their edge, and go their own way where it is.
   - **What a believable person actually wrote.** Find the voice's own words at the source. Measure how strongly those words back each option, instead of guessing the voice's lean.
-- **Evidence from the web.** If the Exa Decisions connector is connected (this plugin's Connectors tab), ask it typed questions through its `web_search_advanced_exa` tool: a query about the call, `numResults` 10, and `decisions.questions` holding the questions. Use a `choice` question whose `criteria` are the card's options plus `own` ("none of these; a third way fits better"), a `noul` question for a single fact, and a `score` question for "how strong is the evidence". Each answer is one source, never the verdict.
+- **Evidence from the web.** If Exa's own connector is connected (added from Claude's connector directory), ask it typed questions through its `web_search_advanced_exa` tool: a query about the call, `numResults` 10, and `decisions.questions` holding the questions. Use a `choice` question whose `criteria` are the card's options plus `own` ("none of these; a third way fits better"), a `noul` question for a single fact, and a `score` question for "how strong is the evidence". Each answer is one source, never the verdict.
   - Only `choice` and `noul` answers go into the sealed guess. A `score` answer is not a choice: show it on the card as the strength of the evidence, in plain words, and never pass it to `from_decision_answer`.
   - The connector is optional. If it is not connected, the method still works. Say once, at the first call that needs outside evidence, that connecting it is one tap on the plugin's Connectors tab.
 - **The sealed guess.** Use the code in `references/bayes.md` (save it as `bayes.py` and run it with your code tool):

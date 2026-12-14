@@ -1,6 +1,6 @@
 # Missing Links
 
-> **Directory edition.** The same skills, command and connectors as the marketplace edition, without three things the Claude directory accepts only from verified publishers: the one-line session hook, the page kit's build code (Node) and the Python tests. Pages are built from the design system and the card rules carried here. For the build checks, add the marketplace `missinglinks-ai/missing-links-plugin` (https://github.com/missinglinks-ai/missing-links-plugin).
+> **Directory edition.** The same skills and command as the marketplace edition, without its two connectors (the Missing Links connector is added here once anyone can sign in to it; Exa is in Claude's own connector directory) and without three things the Claude directory accepts only from verified publishers: the one-line session hook, the page kit's build code (Node) and the Python tests. Pages are built from the design system and the card rules carried here. For the build checks, add the marketplace `missinglinks-ai/missing-links-plugin` (https://github.com/missinglinks-ai/missing-links-plugin).
 
 Missing Links helps you find the one missing link between where you are and a goal you care about. You then decide it with your own principles and real evidence, and check later whether the decision held. Everything is set up in your own Claude and your own storage. The author cannot see your record.
 
@@ -34,9 +34,9 @@ Nothing. Missing Links is free for good, and nothing of yours is locked. The Atl
 
 ## What's included: connectors, skills, commands
 
-- **Connectors** (on this plugin's Connectors tab; each person signs in with their own account):
-  - **Missing Links** (`https://mcp.missinglinks.ai/mcp`): your own Library. Claude searches it before asking you about yourself. Sign-in is per person, so nobody sees anyone else's Library.
-  - **Exa Decisions** (optional): typed probabilities from web evidence, used as one source among others. It needs an Exa sign-in.
+- **Connectors** (not carried in this edition; see the note at the top):
+  - **Missing Links** (marketplace edition only, for now): your own Library. Claude searches it before asking you about yourself. Sign-in is per person, so nobody sees anyone else's Library.
+  - **Exa** (optional): typed probabilities from web evidence, used as one source among others. This edition does not carry it: add Exa's own connector from Claude's connector directory.
 - **Skills**:
   - **missing-links**: the method, the record format and the cards (boot pack r5), the setup in as few taps as possible, incident reports (only after your yes), and plain-word odds.
   - **kdd-bisociation**: finds links between two areas nobody has connected, and tests each one.
@@ -69,18 +69,19 @@ Not inside:
 - Nothing is sent, shared, bought or connected without your yes for that one thing.
 - The plugin does not read Claude's memory or your other chats. It works from what you say in the chat you are in and from the files you point it to.
 - The plugin's own files carry no tracking code. Setup counts your taps only to tell you the number.
-- Hosts the plugin reaches, and nothing else: `mcp.missinglinks.ai` (the Missing Links connector, after you sign in), `mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude's own directory), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
-- A written privacy policy is not published yet. This section covers what the plugin does on your side.
+- Hosts the plugin reaches, and nothing else: `mcp.exa.ai` (only if you add Exa's own connector from Claude's directory), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
+- The privacy policy is at https://missinglinks.ai/privacy and the terms of use at https://missinglinks.ai/terms. This section covers what the plugin does on your side.
 
 ## Support
 
+- Help and contact: https://missinglinks.ai/support.
 - In any chat, say "report a problem with Missing Links". If you agreed to incident reports at setup, Claude writes the report into your reports folder and shows you what it wrote. If you did not, it writes nothing until you say yes.
 - Reports go to a folder in your own storage that you share. Receipts that show a report was read are not running yet.
 
 ## Troubleshooting
 
 - **"Set up Missing Links" does nothing.** Check that the plugin is added and switched on (Customize > Plugins), then start a new chat.
-- **The Missing Links connector shows no tools.** Open the plugin's Connectors tab and sign in. The method still works from your record without it.
+- **No Missing Links connector.** This edition does not carry it yet. The method works from your record without it.
 - **A page looks plain.** The two typefaces come from Google Fonts. Where they cannot load, the page uses your device's own and everything else works.
 - **A scheduled check did not run.** A plugin cannot create a schedule by itself. Say "check my setup" and Claude offers each schedule again for you to press Schedule.
 - **Your setup seems out of step with a new version.** Say "is my Missing Links up to date".

@@ -5,7 +5,7 @@ description: "Use when the person says \"run radar\" or asks what is new for an 
 
 # Atlas radar: find what closes an open missing link
 
-**Tools:** `web_search_advanced_exa`, `exa-decisions` connector and `storage` connector.
+**Tools:** `web_search_advanced_exa`, `Exa` connector (Exa's own, from Claude's directory) and `storage` connector.
 
 The radar reads the founder's open missing links, searches for what would close each one, and shows only finds that are worth their time. Three good finds for every dud is the bar. The numbers come from the Exa Decisions API, never from Claude's own judgement: if Exa Decisions is not in the session, the radar does not run, and you say so in one line.
 
