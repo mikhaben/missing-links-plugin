@@ -243,7 +243,7 @@
  ],
  "files_sha256": {
   ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
-  ".claude-plugin/plugin.json": "bf8d53505cff3f9752d2185133d1accb1a738f25caa416ccfa1987cf99d7e105",
+  ".claude-plugin/plugin.json": "d0c0fae53423a3922d06fb79bcd4e31ac9258d3e8adac0080ae49a03d8b40294",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
   "README.md": "b52929095cd7ce83ea289a62193bc7984bb2e2ba14dbd9f1b1f2cf5039238365",
   "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",

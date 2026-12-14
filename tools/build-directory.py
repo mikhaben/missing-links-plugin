@@ -158,6 +158,11 @@ def build(dest):
     pj = json.loads(manifest.read_text())
     pj['icon'] = '.claude-plugin/icon.png'
     pj['privacyPolicyUrl'] = PRIVACY_URL
+    # The listing reads this description: it must not name connectors this edition does not carry.
+    carried = ' Carries the Missing Links connector, Exa Decisions and the method\'s skills.'
+    if carried not in pj['description']:
+        raise SystemExit('build-directory: expected connector sentence not found in plugin.json description')
+    pj['description'] = pj['description'].replace(carried, ' Carries the method\'s skills; Exa is added from Claude\'s connector directory.')
     manifest.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
     shutil.copyfile(ICON, dest / '.claude-plugin' / 'icon.png')
     # Exa: the directory lists Exa's own connector, so this edition points to it instead of carrying its own copy.
