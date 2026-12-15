@@ -18,7 +18,7 @@ Every line in `declared.json` is an ability with a test, not just a file. A line
 3. Compare `version` with `manifest.json` `plugin`. If the plugin is newer, the person got a new release: list what changed (`changes` in `declared.json`) on one card.
 4. Show one card: what is in step, what is missing or different, and for each fix the one tap it needs. Smallest fix first.
 5. Fix only what they say yes to, one at a time:
-   - a connector: they connect it on this plugin's Connectors tab;
+   - a connector: Missing Links, on this plugin's Connectors tab; Exa, from Claude's connector directory (Customize, then Connectors);
    - a schedule: describe it in this conversation with its name, how often, and its instructions from `schedules` here, word for word; they confirm and press Schedule. The plugin cannot make a schedule by itself;
    - the record: write the missing file the method names (pack section 7).
    - something this version dropped: for each line under `retired` in `declared.json` that the person still has (an old schedule, an old skill copy, an old file in their Missing Links folder), say what it was and why it went, and remove it only on their yes. Never remove the person's own data.

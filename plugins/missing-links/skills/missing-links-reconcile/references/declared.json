@@ -1,7 +1,7 @@
 {
  "schema": "missing-links/declared@1",
  "plugin": "missing-links",
- "version": "0.2.6",
+ "version": "0.2.7",
  "made": "2026-12-10",
  "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives in their storage, recorded in their manifest.json.",
  "abilities": [
@@ -150,8 +150,8 @@
    "sign_in": "per person, on the plugin's Connectors tab",
    "tools": [
     "ml_index",
-    "atlas_index",
-    "atlas_search"
+    "ml_search",
+    "ml_fetch"
    ],
    "probe": "a tool from the connector named `missing-links` is in the tool list (the Atlas app's own connector also has atlas_* tools, so a tool name alone does not say which one answered)",
    "on_missing": "carry on from the record; say once it is one tap to connect"
@@ -235,6 +235,7 @@
  "retired": [],
  "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.4 retires nothing on the person's side.",
  "changes": [
+  "0.2.7: the skills call the Missing Links connector's own tools (ml_index, ml_search, ml_fetch); the connector is open to anyone, each person in their own space; the directory edition carries it, with Exa added from Claude's connector directory",
   "0.2.6: no change to skills, pages or setup in this edition; the repository is public and a directory edition (directory/missing-links) is built from this one without the session hook, the page kit's build code and the tests",
   "0.2.5: Missing Links is free, the seven-day link and the monthly price are gone, and the rest of the link's words are unchanged (while the page is open: releases, the morning check, incident reports read); the start-of-session notice gives no instruction; no guess from memory of other chats; the voice-recording scripts are out of the plugin; every skill says when it is used and three short skills carry their steps in full; README gains example prompts, privacy, support, troubleshooting and the hosts reached",
   "0.2.4: no change to skills or pages; the first version released by itself after the founder test, work on develop, founders on main, to show that updates arrive without anyone pressing a button",
@@ -245,10 +246,10 @@
   "0.1.1: /setup fixed, Exa tool named, hardened Bayes core, pick and outcome sealed apart, start-of-session reminder"
  ],
  "files_sha256": {
-  ".claude-plugin/plugin.json": "8836fa9cf96f32d75791a3dd2c26ef75a3bba0835f3887d19e2f3645ac21fd27",
+  ".claude-plugin/plugin.json": "264e39e324d29d70b91f3b72d975444cd6a3a4555970569023a537527579f513",
   ".mcp.json": "d7d53d6fdee3a4a11dc1c0e822c6ca12be2df2c060731a06bfa07e8989367e8c",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "f04113d871b051d1c62c088c4cb26ebd55fb65efdb60a81df964d8e344c51e1c",
+  "README.md": "7c7ade6981f0be177d314266d30624cd63d3b2cf359cea6f053beb41c3faebd4",
   "commands/setup.md": "8b8b6f7019a34ae28befb6ce2edc80d1fc4263495cbf5eb3b7e432c5a60a36d0",
   "hooks/hooks.json": "2f51effeec6122cbf570ad40574ac0d3825827fbf6a40942cf5399b4f3937207",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
@@ -341,7 +342,7 @@
   "skills/missing-links-pages/assets/kit/storyboard/template.html": "f3def6179ec30e769a312e0df9daf85cdb6262b3c5efe7933d45457ba8ed43dc",
   "skills/missing-links-pages/assets/kit/storyboard/voice.js": "f87cd7b1c13756e5ae5a08750b4f9fedb669721ff570247805676a957547353d",
   "skills/missing-links-reconcile/SKILL.md": "9383bb808bfeb4946f3257a30bc7e494c1376dd7956125213f628499ce39ba3f",
-  "skills/missing-links/SKILL.md": "89d1af6b248ba693c3d551d43b1623f106f5b20ce8c3f503b93c7ab0f86f1744",
+  "skills/missing-links/SKILL.md": "7fcfdb479f90ceea3b31fcbb646e81b6066189e5d57f56f611485ba14ca1a2e0",
   "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
   "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
   "skills/missing-links/references/boot-pack-r5.md": "f4a077af0a2ce61ba9c50eaf4775079681ad78abc8cba7002ee90fe1979c53d9",

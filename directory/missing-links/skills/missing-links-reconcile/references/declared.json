@@ -1,7 +1,7 @@
 {
  "schema": "missing-links/declared@1",
  "plugin": "missing-links",
- "version": "0.2.6",
+ "version": "0.2.7",
  "made": "2026-12-10",
  "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives in their storage, recorded in their manifest.json.",
  "abilities": [
@@ -144,15 +144,17 @@
   },
   "missing-links": {
    "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.missinglinks.ai/mcp",
    "required": false,
+   "sign_in": "per person, on the plugin's Connectors tab",
    "tools": [
     "ml_index",
-    "atlas_index",
-    "atlas_search"
+    "ml_search",
+    "ml_fetch"
    ],
    "probe": "a tool from the connector named `missing-links` is in the tool list (the Atlas app's own connector also has atlas_* tools, so a tool name alone does not say which one answered)",
-   "on_missing": "carry on from the record; say once it is one tap to connect",
-   "what": "the Missing Links connector: in the marketplace edition only, until anyone can sign in to it"
+   "on_missing": "carry on from the record; say once it is one tap to connect"
   },
   "exa-decisions": {
    "kind": "connector",
@@ -162,7 +164,7 @@
     "web_fetch_exa",
     "web_search_advanced_exa"
    ],
-   "probe": "web_search_advanced_exa is in the tool list",
+   "probe": "web_search_advanced_exa is in the tool list and comes from Exa's own connector (named Exa); another connector's tool of that name does not count",
    "on_missing": "the method works without it; say once at the first call that needs outside evidence",
    "what": "Exa's own connector, added from Claude's connector directory"
   },
@@ -232,6 +234,7 @@
  "retired": [],
  "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.4 retires nothing on the person's side.",
  "changes": [
+  "0.2.7: the skills call the Missing Links connector's own tools (ml_index, ml_search, ml_fetch); the connector is open to anyone, each person in their own space; the directory edition carries it, with Exa added from Claude's connector directory",
   "0.2.6: no change to skills, pages or setup in this edition; the repository is public and a directory edition (directory/missing-links) is built from this one without the session hook, the page kit's build code and the tests",
   "0.2.5: Missing Links is free, the seven-day link and the monthly price are gone, and the rest of the link's words are unchanged (while the page is open: releases, the morning check, incident reports read); the start-of-session notice gives no instruction; no guess from memory of other chats; the voice-recording scripts are out of the plugin; every skill says when it is used and three short skills carry their steps in full; README gains example prompts, privacy, support, troubleshooting and the hosts reached",
   "0.2.4: no change to skills or pages; the first version released by itself after the founder test, work on develop, founders on main, to show that updates arrive without anyone pressing a button",
@@ -243,9 +246,10 @@
  ],
  "files_sha256": {
   ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
-  ".claude-plugin/plugin.json": "d0c0fae53423a3922d06fb79bcd4e31ac9258d3e8adac0080ae49a03d8b40294",
+  ".claude-plugin/plugin.json": "8c41abd454f6098b58415a8ca7fbef3fda39a83e809368aa97d40692c9bec5ad",
+  ".mcp.json": "d6101e0254bc8af5e4335d658e9541d633e9ac8b796a00de2bee60d5f16ceaaa",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "b52929095cd7ce83ea289a62193bc7984bb2e2ba14dbd9f1b1f2cf5039238365",
+  "README.md": "3fa059de45344725a7e64d38fe84cec96b0bbbe261ec99eb11b21926d2a843e0",
   "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
   "skills/atlas-context-discovery/README.md": "a8866347d7594332885fc54624f9639fc118d50cd788368ed0deea5467bb7b16",
@@ -257,7 +261,7 @@
   "skills/atlas-gap-discovery/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
   "skills/atlas-radar/SKILL.md": "e6597ac997839ac3ab1e06aa3c6345256cdbf3270c31f5e838b3f0f360d832ad",
   "skills/kdd-bisociation/SKILL.md": "4e481c039c4a0f2606c5b186d9ca53666715e90b236d3aed28ff1168d76b25b4",
-  "skills/missing-links/SKILL.md": "02193c751c08e66555888bcdb720c34610eb9fccd68dce6334f19cbcf7092b7a",
+  "skills/missing-links/SKILL.md": "ab8bf5b6eb4a71895b6c737ff66d72acdc4411bad4504be1c4ccbe20acdba9fb",
   "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
   "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
   "skills/missing-links/references/bayes.md": "ae7541efbedd3ce8bd4a0f7b430a6390835079abd64d13c122011f4128952fbe",
@@ -300,6 +304,6 @@
   "skills/missing-links-pages/assets/kit/house-kit/SEND.md": "ec1376e195a9c723c3e8598f587bfc429e3a4680a65c56bfa48d3cfe627e08b7",
   "skills/missing-links-pages/assets/kit/house-kit/polish-rubric.md": "0e02b5d3a12a0b7f27cdc536dab5a5da0654b8309670a30dc23efe3f97800ebd",
   "skills/missing-links-pages/assets/kit/storyboard/pages.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-  "skills/missing-links-reconcile/SKILL.md": "a9d2a43551e5ebed1fb622e183a53ed3dd6e468325949d452e2254fcd28bb0ce"
+  "skills/missing-links-reconcile/SKILL.md": "3a9830085d1ec0c1956757e7fe7b99cf70203d8538d97e38000b7c0553a4fec1"
  }
 }
