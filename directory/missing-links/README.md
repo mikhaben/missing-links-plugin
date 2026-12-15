@@ -13,8 +13,8 @@ Install it one of two ways. Both give you the released plugin: a new version rea
 
 Then:
 
-1. Start a chat (inside a project if you like) and say: **set up Missing Links**. If you already know where your notes are, say that too, for example "my notes and incident reports are in OneDrive".
-2. Claude connects your storage if it isn't connected yet, shows you everything it will set up on one card, and waits for your yes. It reads only what you point it to. Then it brings your first missing link to a board page in your account.
+1. Tell Claude what you want, what you tried and where progress stopped. You can start in chat without connecting anything.
+2. For a saved record, ask to set up Missing Links. Choose your sources and approve each change. Microsoft 365 is optional for OneDrive users.
 
 The words you can use with it are in `skills/missing-links/references/words.md`, for example "find the missing links", "show me the decision card" and "run radar".
 
@@ -44,7 +44,7 @@ Nothing. Missing Links is free for good, and nothing of yours is locked. The Atl
   - **atlas-gap-discovery**: when the gap is a capability, looks for an existing template before anything is built.
   - **atlas-decision-storybook**: walks a big choice through, then carries out and keeps what you approved.
   - **atlas-context-discovery**: when one fact is missing, finds it just in time, with your consent.
-  - **atlas-radar**: the radar. It looks for what would close each open missing link, has Exa Decisions score every find, and shows at most three a day.
+  - **atlas-radar**: the radar. It looks for what would close each open missing link, checks approved searches with Exa when supported, and shows at most three a day.
   - **missing-links-pages**: builds your pages (the board, decision cards) in your own Claude, from the page kit and the Missing Links design system carried here.
   - **missing-links-reconcile**: keeps your setup in step with this plugin. It compares what this version declares with your setup, shows each difference, and fixes it on your yes.
 - **Onboarding**: the start-here journey, spelled out as tap cards in chat (`skills/missing-links/references/onboarding.md`): ten taps about how you like things, where your notes live, what you want, and your radar topics. Skip any round.
@@ -53,7 +53,7 @@ Nothing. Missing Links is free for good, and nothing of yours is locked. The Atl
 - **Hooks**: none in this edition. Claude picks skills by their descriptions: most start when you ask, and the main one is also used at the start of a chat when you keep a Missing Links record.
 - **Checks**: `skills/missing-links-reconcile/references/declared.json` is this version's declared state: each ability with its test, the connectors, skills, schedules, pages, and the fingerprint of every file. The 18 acceptance tests on the probability code (`references/bayes.md`) run in the marketplace edition.
 
-**Atlas on your computer.** Missing Links runs on your own Atlas Library. Setup walks you through it (`skills/missing-links/references/atlas-setup.md`): install the Atlas desktop app, enter its licence, press Connect so Atlas adds its own connector to Claude, then Claude places the method's skills and fills your Library in waves, after your yes. This needs the Claude desktop app, Claude Code or Cowork on that computer. The connector entry itself isn't in this plugin, because Atlas writes it for your computer when you press Connect; the plugin checks that it is there and stops the jobs that need it if it isn't.
+**Atlas on your computer.** You can optionally use your own Atlas Library. If requested, setup walks you through it (`skills/missing-links/references/atlas-setup.md`): install the Atlas desktop app, enter its licence, press Connect so Atlas adds its own connector to Claude, then Claude places the method's skills and fills your Library in waves, after your yes. This needs the Claude desktop app, Claude Code or Cowork on that computer. The connector entry itself isn't in this plugin, because Atlas writes it for your computer when you press Connect; the plugin checks that it is there and stops the jobs that need it if it isn't.
 
 **Your Library is yours.** Atlas is designed to turn your documents into a linked, sourced wiki in a folder you own: your material, linked Markdown pages, evidence records for the statements on those pages, your AI instructions and a history of the changes Atlas made. The aim is that you can take it to any AI tool that can read the files in a folder. That has not been tested end to end yet (`skills/missing-links/references/atlas-library.md`).
 
@@ -64,9 +64,10 @@ Not inside:
 ## Privacy and your data
 
 - Your record lives in a folder named "Missing Links" in your own storage (for example OneDrive). Your Claude writes it after your yes.
-- Nothing is sent to the author unless you say yes to incident reports. Those go to a folder in your own storage that you share. They never include your notes, your record, other people's names, or keys.
-- The Missing Links connector reads and searches your own Library after you sign in to it. It never reaches anyone else's.
-- If you connect Exa Decisions, the questions for a decision are sent to Exa as web searches.
+- Reports and requests stay as drafts in chat. You review each one and decide whether to deliver it.
+- The hosted connector uses WorkOS sign-in and stores pages, boards, decisions, outcomes, taps and words you choose to save on Microsoft Azure in Singapore. It reads and searches your private space. This is separate from your local Atlas Library and optional record folder.
+- Exa receives only searches you review and approve individually, including any options and questions. Without the required tools you can work from evidence you supply.
+- With your approval Claude can run the bundled Python probability calculation offline in an isolated code tool. Without it you get a text comparison. The directory edition includes the Python source in Markdown.
 - If you connect a helper (Notion, Asana, HubSpot), Claude reads or writes there only for the step you said yes to, under that service's own terms.
 - Nothing is sent, shared, bought or connected without your yes for that one thing.
 - The plugin does not read Claude's memory or your other chats. It works from what you say in the chat you are in and from the files you point it to.
@@ -76,8 +77,7 @@ Not inside:
 
 ## Support
 
-- In any chat, say "report a problem with Missing Links". If you agreed to incident reports at setup, Claude writes the report into your reports folder and shows you what it wrote. If you did not, it writes nothing until you say yes.
-- Reports go to a folder in your own storage that you share. Receipts that show a report was read are not running yet.
+- Ask for a draft in chat. Review it before deciding whether to send it to support@missinglinks.ai.
 
 ## Troubleshooting
 

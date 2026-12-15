@@ -363,5 +363,31 @@ class Listing(unittest.TestCase):
             self.assertEqual(hosts_in(json.dumps({"t": text})), hosts, text)
 
 
+class ReleaseBoundaries(unittest.TestCase):
+    def test_packaged_consent_and_storage(self):
+        root = PLUGIN.parents[1] / "directory" / "missing-links"
+        for edition in (PLUGIN, root):
+            skills = edition / "skills"
+            method = (skills / "missing-links/SKILL.md").read_text()
+            self.assertIn("Wait for a yes for this request", method)
+            self.assertIn("offline execution", method)
+            self.assertIn("No reports folder", (skills / "missing-links/references/report.md").read_text())
+            self.assertIn("No unattended searches", (skills / "missing-links-reconcile/references/declared.json").read_text())
+            self.assertIn("Stop here for report-only checks", (skills / "missing-links-reconcile/SKILL.md").read_text())
+            self.assertIn("Never execute generated commands", (skills / "kdd-bisociation/SKILL.md").read_text())
+            self.assertIn("Microsoft Azure in Singapore", (edition / "README.md").read_text())
+        self.assertEqual(set(json.loads((root / ".mcp.json").read_text())["mcpServers"]),
+                         {"missing-links", "notion", "asana", "hubspot"})
+
+    def test_release_inventory(self):
+        import hashlib
+        for edition in (PLUGIN, PLUGIN.parents[1] / "directory" / "missing-links"):
+            declared = edition / DECLARED.relative_to(PLUGIN)
+            facts = json.loads(declared.read_text())
+            self.assertEqual(facts["version"], json.loads((edition / ".claude-plugin/plugin.json").read_text())["version"])
+            for path, expected in facts["files_sha256"].items():
+                self.assertEqual(hashlib.sha256((edition / path).read_bytes()).hexdigest(), expected, path)
+
+
 if __name__ == "__main__":
     unittest.main()

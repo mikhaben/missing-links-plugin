@@ -15,6 +15,10 @@ The radar reads the founder's open missing links, searches for what would close 
 - They sit in the person's own Missing Links folder, under `radar/`. Links can also come from the topics the founder picked at setup.
 - Which tool does what: the Exa Decisions connector's `web_search_advanced_exa` tool does every search and gives every score; the person's storage connector reads the record and writes the run file.
 
+## Before searching
+
+Use only the record the person selected. Check that the actual Exa tool schema supports the date filter, highlights and typed decisions. For every search, including source checks, show Exa as recipient and the complete sanitized query, options and questions. Wait for approval for that exact send. If unattended, queue a preview in the approved private record and stop. A schedule never approves a send. If declined, unavailable or unsupported, offer a text check using supplied evidence. Never invent a score. Only save results to the approved folder.
+
 ## The run (about 15 minutes)
 0. Read the record first: the newest decisions register head (never a file titled "superseded") and every lane file written since the last run. A link whose record changed is rebuilt from the record. Write what changed as `record_changes`, each with its time and file.
 1. A link is searched today if its cadence is daily, or weekly and today is Monday. Skip links with no query. A dated line of the founder's words since the last run that says a paused link is worth closing puts it back today; record that in `link_changes`.
