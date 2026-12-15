@@ -79,12 +79,12 @@ Replace the old "copy, paste" step: show one card with the ten lines, where the 
 
 ## After the taps · decided unless marked
 
-1. **The plan card** (`setup.md` step 3), one yes for the named list: the record folder, reading only the named folders, the board page, the schedules, the reports folder.
+1. **The plan card**. Offer optional storage, selected reads, boards and schedules one by one. Start in chat if declined.
 2. **Schedules**, from `missing-links-reconcile/references/declared.json`, each offered word for word for the person to press Schedule:
    - Morning check, daily: what is due, and whether the setup has drifted from this plugin's declared state (new versions arrive through the plugin's own update sync). The author calls this one the most important.
    - Radar, daily: the `atlas-radar` skill, at most three finds, from `watch.md` and the open links. Needs Exa Decisions.
    - Look-back, weekly: what was decided, what got done, what is next.
-3. **First radar run, then the first link.** Run `atlas-radar` once by hand so the first call starts from today's state of the world, not from memory. Then find one missing link in what they shared and run one call with the method.
+3. **First link.** Find one missing link from what they shared. Offer radar only on request when supported, with each search separately approved. Otherwise continue in text.
 4. **Incident reports** (only on their yes): see `report.md`.
 5. **What it costs**, said once, at the moment it matters, never as a sales line. Nothing: Missing Links is free for good. While the page is open: new releases and kept in step. If it cannot be opened: nothing is deleted or locked; updates stop and the setup drifts.
 6. **Coming soon, said once when they meet the gap it fills:** the Atlas app (Lens, Money, Health). "Not ready yet. No date and no price." Ask what they would need from it. "Don't mention it" stops both.
@@ -93,7 +93,7 @@ Replace the old "copy, paste" step: show one card with the ten lines, where the 
 
 - Your record sits in your own storage. Your notes are read where they are, never edited, never moved.
 - Nothing is sent, shared, bought or connected without your yes.
-- One thing can come back to the author: an incident report, only if you say yes, and nothing from your record goes in.
+- Feedback is an optional draft in chat. You choose whether to deliver it.
 - Stop any time: delete the folder and uninstall the plugin.
 
 ## Sources

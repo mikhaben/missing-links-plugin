@@ -28,7 +28,7 @@ LIMIT = 500 * 1024
 SKIP_DIRS = ('hooks/', 'tests/', 'skills/missing-links-pages/assets/kit-tools/')
 # Notes on running the kit's build code, which this edition does not carry.
 K = 'skills/missing-links-pages/assets/kit/'
-SKIP_FILES = {K + 'storyboard/README.md', K + 'house-kit/README.md', K + 'atlas-close/README.md',
+SKIP_FILES = {'skills/atlas-context-discovery/TESTS.txt', K + 'storyboard/README.md', K + 'house-kit/README.md', K + 'atlas-close/README.md',
               K + 'atlas-fit/README.md', K + 'atlas-place/README.md', K + 'atlas-ring/README.md'}
 DECLARED = 'skills/missing-links-reconcile/references/declared.json'
 
@@ -164,7 +164,7 @@ def build(dest):
         target.write_text(text, encoding='utf-8')
     (dest / BAYES_MD).write_text(
         '# The sealed-guess code\n\nThe probability code the missing-links skill uses for the sealed guess. '
-        'Save the block below as `bayes.py` and run it with your code tool; it needs only Python\'s standard library.\n\n'
+        'Only with explicit approval for isolated offline calculation, save the block below as `bayes.py` and run it with your code tool; it needs only Python\'s standard library.\n\n'
         '```python\n' + (SRC / BAYES_SRC).read_text(encoding='utf-8').rstrip('\n') + '\n```\n', encoding='utf-8')
     (dest / CSS_MD).write_text(
         '# The design system stylesheet\n\nThe components\' stylesheet. Put it in a page\'s `<style>` after the tokens.\n\n'
@@ -191,7 +191,7 @@ def build(dest):
     exa = d['connectors']['exa-decisions']
     exa.pop('url'); exa.pop('type', None)
     exa['what'] = "Exa's own connector, added from Claude's connector directory"
-    exa['probe'] = "web_search_advanced_exa is in the tool list and comes from Exa's own connector (named Exa); another connector's tool of that name does not count"
+    exa['probe'] = "web_search_advanced_exa is in the tool list and comes from Exa's own connector (named Exa); verify its schema supports the requested filters and typed decisions"
     d['files_sha256'] = {
         q.relative_to(dest).as_posix(): hashlib.sha256(q.read_bytes()).hexdigest()
         for q in sorted(dest.rglob('*')) if q.is_file() and q.relative_to(dest).as_posix() != DECLARED}

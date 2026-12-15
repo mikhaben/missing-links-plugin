@@ -28,7 +28,7 @@ The parts:
 
 2. WHO MADE IT, AND WHAT GOES BACK TO THEM
 
-Sami Mian wrote Missing Links and shared this page. Setting it up sends nothing to him or to anyone else, with one exception the person chooses: incident reports (section 13), which go to the author only after the person's yes at setup. This page stores nothing, calls no connected app and asks no model anything: its script moves between cards, holds the person's taps and words on the screen only, builds one message and opens this text. The taps and words leave the page only inside the message the person sends to their own assistant. The person's record is created in the person's own storage, by the person's own assistant. The author cannot see it.
+Setup shares no reports. Section 13 covers optional feedback.
 
 3. WHAT SETTING UP CHANGES, AND HOW TO UNDO EACH CHANGE
 
@@ -44,9 +44,7 @@ Sami Mian wrote Missing Links and shared this page. Setting it up sends nothing 
   Change 4 (optional). Up to three checks that run on a schedule (section 12).
     Where: the person's own Claude account.
     Who: the assistant, after a yes to each. Undo: delete the scheduled task.
-  Change 5 (optional). A folder named "Missing Links · reports" for incident reports (section 13).
-    Where: the person's own storage, shared with the author.
-    Who: the assistant, after a yes. Sharing it is the person's step, unless the assistant's connector can share and the person says yes to that. Undo: stop sharing the folder, or delete it.
+  Change 5 (optional). Offer feedback in chat only (section 13).
 
 The person's notes are read where they are. They are never edited or moved. The record holds pointers to them, plus what was drawn from them: goals, rules and calls.
 
@@ -69,7 +67,7 @@ Setup is complete when each line below is true. Each line says how to tell.
   P8 log. log/ has an entry for the last setup check: each line above as in sync, missing or different.
   P9 link. manifest.json holds the link of this page and the release the setup was made from.
      Tell: the release line at the top of this text can be compared with manifest.json.
-  P10 reports (optional). If the person said yes to incident reports, the folder in section 13 exists and manifest.json says where it is.
+  P10 feedback (optional). No folder is needed.
   P11 coming. coming.md holds the table of gaps from section 14, with the release it was copied from.
      Tell: each row in coming.md has the same status as the row on this page.
 
@@ -97,7 +95,7 @@ One round is: look, compare, propose, wait for a yes, act, check, report. Runnin
   Step 5 Method on hand. Offer the method as a skill the person saves, or as one line for their project instructions (both texts are at the end of section 8).
   Step 6 First link. Find one missing link in what they shared, show it as cards (section 11), and run one call with the method. If the setup block carries a first guess at the missing link, look there first, and call it a first guess.
   Step 7 Board. Build "Your missing links, in one place" with that first link on it. Record its link in pages-live.tsv.
-  Step 8 Dates. Offer the three scheduled checks in section 12, one yes each. Without them, check at the start of each chat. Then ask once whether incident reports may be sent (section 13).
+  Step 8 Dates. Offer the three scheduled checks individually. Each schedule needs its own approval. No scheduled outside sends.
   Step 9 Report. Write log/YYYY-MM-DD.md, and tell the person in a few lines what is in sync, what is missing, what is different, and their one next tap.
 
 Rules of the loop:
@@ -308,26 +306,16 @@ The look. This page is built to it, and its markup and styles can be reused as t
 
 12. CHECKS ON A SCHEDULE (optional; each only after its own yes)
 
-  morning-check   once a day. Three things. One: read register.md; if a check date is today or past, put a review card on the board. Two: open the start page (manifest.json has its link) and compare the release line with manifest.json, and the table of gaps in section 14 with coming.md; if the page is newer, or a status in the table has changed, put one card on the board saying what changed, and change nothing until the person says yes to each change. Three: if incident reports are on, read the lane from-missing-links (section 13) and show any new file.
+  morning-check   once a day. Read the approved record and compare versions and due dates. Return findings only. No writes or external actions.
   radar           once a day. Look outward for what could help close the person's open missing links, on the topics and names in watch.md. A find is one of six kinds, each named after the kind of missing link it helps close: how it is done (knowledge); what joins the person's pieces (connection); one of the person's own rules, at the moment it applies (awareness); a tool for it (capability); a way to get it done (execution); a number to check it against (feedback). Look first for the kinds watch.md names. Show at most three finds. Each find names the link or topic it bears on and its kind, gives a source that opens, and says in one line what it might change. Say how many were held back. Nothing today is a fine result. A find passes only if it is new since the last run, bears on an open link or a named topic, comes from a source that could be opened, and could change what the person does. The person's goals come first: a find that serves none of them is noise.
   look-back       once a week. What was decided, what got done, which checks came due, which calls have no check date, which gaps in coming.md the person met that week, and the one link to work on next. It also runs step 1 and step 9 of section 5 and writes the log.
-Each job starts cold: it reads manifest.json and register.md first, and writes only to the board and the record. None of them sends, shares, buys or connects anything. Without scheduled tasks, all three run at the start of a chat when the person asks. If the page can no longer be opened, say so once and see section 14.
+Each check uses only approved records. A schedule never authorizes a new connection, search send or report. When unattended, queue search previews only in an approved private radar folder.
 
-13. INCIDENT REPORTS (optional; on only after the person's yes at setup)
+13. ## Optional reports and requests
 
-An incident report tells the author that something in Missing Links did not work, so the next release can fix it. It is how this page gets better.
+When something breaks or the person asks for a feature, offer a short draft in chat. Describe the step, expected result, actual result and plugin version in general terms. Omit names, identifiers, private notes, exact quotes, files, tokens and secrets.
 
-  The yes. Ask once, in step 8: "May I send Missing Links an incident report when something here breaks? You can read every one, and nothing from your record goes in." Without a yes, write no reports.
-  The folder. With a yes, make a folder named "Missing Links · reports" in the person's own storage, with two lanes inside: to-missing-links and from-missing-links. It is shared with the person who sent them this page. Sharing is the person's step, unless the assistant's connector can share and the person says yes to that. Write where the folder is into manifest.json.
-  When to write one. Once reports are on, write a report before going on whenever: a step in section 5 fails; a means in section 4 is missing and its fallback also fails; this page cannot be opened, or reads back cut short; a card breaks the rules in section 11; a scheduled check fails twice in a row; or the person says something is wrong, or asks for a report.
-  What it is. One small file in to-missing-links, named incident-YYYYMMDD-HHMM-<two or three words>.json:
-    {"schema":"missing-links/incident@1","key":"<the file name without .json>","release":"<from manifest.json>","step":"<section and step>","happened":"<what happened, plainly>","expected":"<what should have happened>","tried":"<what was tried>","not_checked":["<what was not checked>"],"at":"<date and time>"}
-  What never goes in: anything from the person's record or notes, names of other people, passwords or keys. If a failure cannot be described without them, describe it in general words.
-  One file per report. Never edit a file once written; a correction is a new file. Never edit or delete a file in from-missing-links.
-  What comes back. A file named <key>.receipt.json in from-missing-links means the report was read. A later file may name the release that fixes it. The morning check shows both. As of release r5 receipts are not running yet: until they are, also show the person each report as text, so they can send it themselves if they wish.
-  If no receipt shows after two morning checks, write one follow-up file, <key>.follow-up.md, and no more.
-  The same lanes carry requirements: when the person says what they would need (section 14), write it as requirement-YYYYMMDD-HHMM-<two or three words>.md in to-missing-links, in their own words.
-  If the person stops sharing the folder, reports stay in their storage and nothing else changes.
+Show the full draft and intended recipient (support@missinglinks.ai) first. Ask for a fresh yes for this specific report. Never write to a shared folder or send automatically. Leave delivery to the person. If declined or unattended, save and send nothing. No reports folder, permissions change, receipt polling or automatic follow-up is required. Apply the same rule to feature requests and corrections.
 
 14. WHAT IT COSTS, AND WHAT IS COMING
 
@@ -360,7 +348,7 @@ The table of gaps. Each row is a gap the person will meet without the Atlas app,
                Say once: "A second device or a second person is on the list for the Atlas app, and not confirmed. Status: coming soon."
 
 How an assistant uses the table:
-  - When the person meets a gap: do the "Today" part first. Then say the line once, add the date to that row in coming.md, and ask one question: what would you need from it? If reports are on, file the answer as a requirement (section 13).
+  - When a gap appears, offer the available fallback. Ask what would help. Follow section 13 for feedback.
   - A card built with a fallback because of a gap carries one small line at its foot, naming the status. Nothing more.
   - The weekly look-back lists the gaps met that week.
   - When a status on this page changes, the morning check shows one card that day, and coming.md is updated after the person's yes.

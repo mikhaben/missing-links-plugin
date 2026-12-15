@@ -1,6 +1,6 @@
 # The sealed-guess code
 
-The probability code the missing-links skill uses for the sealed guess. Save the block below as `bayes.py` and run it with your code tool; it needs only Python's standard library.
+The probability code the missing-links skill uses for the sealed guess. Only with explicit approval for isolated offline calculation, save the block below as `bayes.py` and run it with your code tool; it needs only Python's standard library.
 
 ```python
 """Proposed validation-only hardening of Missing Links bayes.py (not a release).

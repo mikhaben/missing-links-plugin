@@ -6,22 +6,22 @@ This page is the source of truth for what the Missing Links plugin and connector
 
 - **Plugin:** this repository. The edition submitted to Claude's plugin directory is `directory/missing-links`. It holds Markdown skills and one `.mcp.json`.
 - **Connector:** a remote MCP server at `https://mcp.missinglinks.ai/mcp`. The plugin bundles it. It can also be added on its own as a connector.
-- **Optional helpers** (0.2.8): Notion (`https://mcp.notion.com/mcp`), Asana (`https://mcp.asana.com/v2/mcp`) and HubSpot (`https://mcp.hubspot.com/anthropic`), plus Claude's built-in Gmail and Google Calendar and Exa from Claude's connector directory. The gap skill offers a helper only when a missing link needs one, and connects it only after the person says yes. Claude talks to each helper directly under that company's own terms. The Missing Links server never receives helper data.
+- **Optional helpers**: Notion (`https://mcp.notion.com/mcp`), Asana (`https://mcp.asana.com/v2/mcp`) and HubSpot (`https://mcp.hubspot.com/anthropic`), plus Claude's built-in Gmail and Google Calendar and Exa from Claude's connector directory. The gap skill offers a helper only when a missing link needs one, and connects it only after the person says yes. Claude talks to each helper directly under that company's own terms. Connecting a helper does not automatically copy results into the hosted space. Review each outside request and hosted save. Microsoft sign-in and OneDrive are optional.
 
 ## Sign-in
 
 - WorkOS AuthKit (OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents). People sign in with Google, Microsoft, an email code or an email and password.
 - Anyone can sign in. There is no allow-list.
-- An unsigned call gets `401` with a `WWW-Authenticate` header that points to `/.well-known/oauth-protected-resource`.
-- WorkOS holds the person's email address. The server receives only a signed token with a WorkOS user id.
+- The unsigned 401 challenge points to `/.well-known/oauth-protected-resource/mcp`. The root metadata path also works.
+- WorkOS handles email at sign-in. The connector uses the signed token’s issuer and subject to identify the space.
 
 ## What the server stores
 
-- No email address, name or raw user id. It stores a keyed fingerprint (HMAC) of the issuer and user id. The key is kept in Azure Key Vault.
-- What the person saves through the tools: notes, decisions ("calls"), card taps and their own words. These stay in that person's private space only.
-- IP addresses are used only in memory, to limit request rates. They are not written to disk or logs.
-- Logs hold counts and outcomes only: tool name, time, duration and result. They hold no message text, no tokens and no email. Logs are kept **30 days**.
-- Deletion: the `space_delete` tool deletes the whole space at once, or the person emails support@missinglinks.ai.
+- The server identifies spaces with a keyed fingerprint of issuer and user ID. It needs no email or name for that lookup. Text saved by a person can contain personal data.
+- The hosted space holds saved pages, boards, decisions, outcomes, taps and words. This is separate from optional user-selected storage and the local Atlas Library.
+- The application uses IP addresses in memory for rate limits. Verify platform diagnostics separately before making a broader promise.
+- Application logs exclude arguments, messages, tokens and email. The target is tool, timing and outcome only with 30-day retention. Verify deployed fields and retention before publication.
+- `space_delete` removes the contents of the hosted space, or contact support@missinglinks.ai. Separate usage counters and operational logs expire independently. Copies saved elsewhere stay there.
 
 ## Where it runs
 
@@ -29,15 +29,15 @@ This page is the source of truth for what the Missing Links plugin and connector
 - DNS is at Cloudflare, DNS only: Cloudflare does not proxy or see connector traffic.
 - The website is hosted by OpenAI's ChatGPT Sites. Support email is handled by Fastmail.
 
-## Tools (all with a title and a read-only or destructive hint)
+## Tools to verify before submission
 
 | Tool | What it does | Kind |
 |---|---|---|
 | ml_index | Lists what is in the person's space | read |
 | ml_search | Searches their saved items | read |
 | ml_fetch | Opens one saved item | read |
-| ml_save | Saves a note or page | write |
-| ml_delete | Deletes one saved item | destructive |
+| ml_save | Saves or replaces a page or board. Only pages have revisions. | write |
+| ml_delete | Deletes a page or board | destructive |
 | show_board | Draws their board in the chat | read |
 | show_cards | Draws decision cards in the chat | read |
 | taps_record | Records a card tap (only the cards call it) | write |

@@ -26,6 +26,8 @@ When the gap is a capability, look for something that already exists before buil
 
 ## Helpers
 
+Before using a helper, show the exact service, read scope or outgoing content, and destination. Wait for approval for this specific action, including any Asana task creation. If unavailable or declined, provide a text alternative.
+
 Missing Links comes with helper connectors that each close a common missing link. They are listed under `connectors` in `references/declared.json` (the missing-links-reconcile skill), each with what it is for. They include Notion, Asana, HubSpot, Gmail, Google Calendar, Exa, and the person's storage (Google Drive, or OneDrive through Microsoft 365). When the gap is one a helper closes and it is not connected:
 
 1. Say which missing link it closes, in one line, and what it would read.
