@@ -1,7 +1,7 @@
 {
  "schema": "missing-links/declared@1",
  "plugin": "missing-links",
- "version": "0.2.7",
+ "version": "0.2.8",
  "made": "2026-12-10",
  "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives in their storage, recorded in their manifest.json.",
  "abilities": [
@@ -126,6 +126,26 @@
    "probe": "manifest.json plugin equals this version, and every stop line is IN STEP",
    "on_missing": "stop",
    "connectors": []
+  },
+  {
+   "id": "helpers",
+   "what": "Offer one helper connector when an open missing link needs it, and connect it only on the person's yes",
+   "skills": [
+    "atlas-gap-discovery",
+    "missing-links"
+   ],
+   "connectors": [],
+   "optional_connectors": [
+    "notion",
+    "asana",
+    "hubspot",
+    "gmail",
+    "google-calendar",
+    "exa-decisions",
+    "storage"
+   ],
+   "probe": "the offer names the missing link it closes, and nothing is connected without a yes",
+   "on_missing": "carry on without the helper; the method works from the record"
   }
  ],
  "connectors": {
@@ -174,6 +194,49 @@
    "required": true,
    "probe": "the Missing Links folder with manifest.json opens",
    "on_missing": "stop and ask for the one storage connector"
+  },
+  "notion": {
+   "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.notion.com/mcp",
+   "what": "Notion, for people who keep their notes and plans there",
+   "required": false,
+   "probe": "a tool from the connector named `notion` is in the tool list",
+   "on_missing": "carry on; offer it once only when an open missing link needs notes kept in Notion"
+  },
+  "asana": {
+   "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.asana.com/v2/mcp",
+   "what": "Asana, to turn a decided call into a task with a date",
+   "required": false,
+   "probe": "a tool from the connector named `asana` is in the tool list",
+   "on_missing": "carry on; offer it once only when a decided call needs a follow-up task"
+  },
+  "hubspot": {
+   "kind": "connector",
+   "type": "http",
+   "url": "https://mcp.hubspot.com/anthropic",
+   "what": "HubSpot, for the people and deals behind a decision",
+   "required": false,
+   "probe": "a tool from the connector named `hubspot` is in the tool list",
+   "on_missing": "carry on; offer it once only when a missing link is about a customer, investor or deal"
+  },
+  "gmail": {
+   "kind": "connector",
+   "type": "built into Claude (Settings, Connectors)",
+   "what": "the person's Gmail, for who said what about a stuck goal",
+   "required": false,
+   "probe": "a tool from the connector named `gmail` is in the tool list",
+   "on_missing": "carry on; offer it once only when the missing fact is likely in their mail"
+  },
+  "google-calendar": {
+   "kind": "connector",
+   "type": "built into Claude (Settings, Connectors)",
+   "what": "the person's Google Calendar, for when a call is due and time for a check-in",
+   "required": false,
+   "probe": "a tool from the connector named `google-calendar` is in the tool list",
+   "on_missing": "carry on; offer it once only when a call's check-in needs a date in their calendar"
   }
  },
  "companions": {},
@@ -234,6 +297,7 @@
  "retired": [],
  "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.4 retires nothing on the person's side.",
  "changes": [
+  "0.2.8: helpers: Notion, Asana and HubSpot carried as optional connectors, Claude's own Gmail, Google Calendar, Google Drive and Microsoft 365 named; the gap skill offers one only when an open missing link needs it, and connects nothing without a yes",
   "0.2.7: the skills call the Missing Links connector's own tools (ml_index, ml_search, ml_fetch); the connector is open to anyone, each person in their own space; the directory edition carries it, with Exa added from Claude's connector directory",
   "0.2.6: no change to skills, pages or setup in this edition; the repository is public and a directory edition (directory/missing-links) is built from this one without the session hook, the page kit's build code and the tests",
   "0.2.5: Missing Links is free, the seven-day link and the monthly price are gone, and the rest of the link's words are unchanged (while the page is open: releases, the morning check, incident reports read); the start-of-session notice gives no instruction; no guess from memory of other chats; the voice-recording scripts are out of the plugin; every skill says when it is used and three short skills carry their steps in full; README gains example prompts, privacy, support, troubleshooting and the hosts reached",
@@ -246,10 +310,10 @@
  ],
  "files_sha256": {
   ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
-  ".claude-plugin/plugin.json": "8c41abd454f6098b58415a8ca7fbef3fda39a83e809368aa97d40692c9bec5ad",
-  ".mcp.json": "d6101e0254bc8af5e4335d658e9541d633e9ac8b796a00de2bee60d5f16ceaaa",
+  ".claude-plugin/plugin.json": "84d13c73c20cb6b3e186ed67c95105d735e24ea31043924d9013b627fef2e86d",
+  ".mcp.json": "56dfc4a647e3a3989d53600ba33e16d9e7e817518c151c31665b3cdd9d188902",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "3fa059de45344725a7e64d38fe84cec96b0bbbe261ec99eb11b21926d2a843e0",
+  "README.md": "6a5edea838062a52207f734443f0f746ae92abab2eead532c5f4420d5556ee36",
   "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
   "skills/atlas-context-discovery/README.md": "a8866347d7594332885fc54624f9639fc118d50cd788368ed0deea5467bb7b16",
@@ -257,7 +321,7 @@
   "skills/atlas-context-discovery/TESTS.txt": "1452a080de3fa05fc7c5720e520b4d7133d95aa297d7135159f3e708328d93f8",
   "skills/atlas-decision-storybook/SKILL.md": "a78ae1f8728cd60c03f2a19b689d7c15fe45575d89eb820283b49ee744b2f439",
   "skills/atlas-decision-storybook/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
-  "skills/atlas-gap-discovery/SKILL.md": "54ba62769787aa0f357a8f0d9e4d8d4b401e19014330a6ce3ad263909820b389",
+  "skills/atlas-gap-discovery/SKILL.md": "ce6a10d9c9fb225a0ba2c315acd200f63240e51f6cc9a5816fef9dbb0d7b4b2c",
   "skills/atlas-gap-discovery/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
   "skills/atlas-radar/SKILL.md": "e6597ac997839ac3ab1e06aa3c6345256cdbf3270c31f5e838b3f0f360d832ad",
   "skills/kdd-bisociation/SKILL.md": "4e481c039c4a0f2606c5b186d9ca53666715e90b236d3aed28ff1168d76b25b4",
