@@ -37,6 +37,7 @@ Nothing. Missing Links is free for good, and nothing of yours is locked. The Atl
 - **Connectors** (Missing Links on this plugin's Connectors tab, each person signs in with their own account; Exa from Claude's directory):
   - **Missing Links** (`https://mcp.missinglinks.ai/mcp`, carried here; each person signs in with their own account): your own private space. Claude searches it before asking you about yourself. Sign-in is per person, so nobody sees anyone else's Library.
   - **Exa** (optional): typed probabilities from web evidence, used as one source among others. This edition does not carry it: add Exa's own connector from Claude's connector directory.
+  - **Helpers** (optional, each with its own sign-in): **Notion** for notes and plans, **Asana** to turn a decided call into a dated task, **HubSpot** for the people and deals behind a decision. Claude's own Gmail, Google Calendar, Google Drive and Microsoft 365 connectors help too; they are in Claude's settings, not in this plugin. Claude offers a helper only when an open missing link needs it, and connects nothing without your yes.
 - **Skills**:
   - **missing-links**: the method, the record format and the cards (boot pack r5), the setup in as few taps as possible, incident reports (only after your yes), and plain-word odds.
   - **kdd-bisociation**: finds links between two areas nobody has connected, and tests each one.
@@ -66,10 +67,11 @@ Not inside:
 - Nothing is sent to the author unless you say yes to incident reports. Those go to a folder in your own storage that you share. They never include your notes, your record, other people's names, or keys.
 - The Missing Links connector reads and searches your own Library after you sign in to it. It never reaches anyone else's.
 - If you connect Exa Decisions, the questions for a decision are sent to Exa as web searches.
+- If you connect a helper (Notion, Asana, HubSpot), Claude reads or writes there only for the step you said yes to, under that service's own terms.
 - Nothing is sent, shared, bought or connected without your yes for that one thing.
 - The plugin does not read Claude's memory or your other chats. It works from what you say in the chat you are in and from the files you point it to.
 - The plugin's own files carry no tracking code. Setup counts your taps only to tell you the number.
-- Hosts the plugin reaches, and nothing else: `mcp.missinglinks.ai` (the Missing Links connector, after you sign in), `mcp.exa.ai` (only if you add Exa's own connector from Claude's directory), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
+- Hosts the plugin reaches, and nothing else: `mcp.missinglinks.ai` (the Missing Links connector, after you sign in), `mcp.exa.ai` (only if you add Exa's own connector from Claude's directory), `mcp.notion.com`, `mcp.asana.com` and `mcp.hubspot.com` (the helpers, each only if you connect it), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
 - The privacy policy is at https://missinglinks.ai/privacy. This section covers what the plugin does on your side.
 
 ## Support
@@ -84,6 +86,10 @@ Not inside:
 - **A page looks plain.** The two typefaces come from Google Fonts. Where they cannot load, the page uses your device's own and everything else works.
 - **A scheduled check did not run.** A plugin cannot create a schedule by itself. Say "check my setup" and Claude offers each schedule again for you to press Schedule.
 - **Your setup seems out of step with a new version.** Say "is my Missing Links up to date".
+
+## What changed in 0.2.8 (15 Dec 2026)
+
+- Helpers: the plugin carries Notion, Asana and HubSpot as optional connectors, and names Claude's own Gmail, Google Calendar, Google Drive and Microsoft 365. When an open missing link needs one, the gap skill offers it once and connects it only on your yes.
 
 ## What changed in 0.2.7 (15 Dec 2026)
 
@@ -145,4 +151,4 @@ Not inside:
 - A session-start hook (Cowork and Claude Code only) reminds Claude to read your Missing Links first.
 - The build cache folder is no longer in the zip.
 
-Release: plugin 0.2.7, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.
+Release: plugin 0.2.8, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.

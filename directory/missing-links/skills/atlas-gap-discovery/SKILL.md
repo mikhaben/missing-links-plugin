@@ -24,6 +24,14 @@ When the gap is a capability, look for something that already exists before buil
 5. Check publisher and rights, manifest integrity, version, what was really tested, and what this host can do. A matching fingerprint alone does not prove who published it.
 6. Compare with what is installed and with the person's own changes, then show a decision storybook with four options: keep the current one, adopt the recommended adaptation, research or build, or drop.
 
+## Helpers
+
+Missing Links comes with helper connectors that each close a common missing link. They are listed under `connectors` in `references/declared.json` (the missing-links-reconcile skill), each with what it is for. They include Notion, Asana, HubSpot, Gmail, Google Calendar, Exa, and the person's storage (Google Drive, or OneDrive through Microsoft 365). When the gap is one a helper closes and it is not connected:
+
+1. Say which missing link it closes, in one line, and what it would read.
+2. Offer it once, as a choice: connect it (Customize, then Connectors), or carry on without it.
+3. Connect nothing without the person's yes, and never ask again in the same chat after a no.
+
 ## Guardrails
 
 - Never put private excerpts or personal details into a discovery query: use generic capability words.
