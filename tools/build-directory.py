@@ -38,8 +38,8 @@ CSS_SRC = 'skills/missing-links-pages/assets/design-system/components/bundle.css
 CSS_MD = 'skills/missing-links-pages/assets/design-system/components/bundle-css.md'
 
 EDITION_NOTE = (
-    '> **Directory edition.** The same skills and command as the marketplace edition, without its two connectors '
-    '(the Missing Links connector is added here once anyone can sign in to it; Exa is in Claude\'s own connector directory) and '
+    '> **Directory edition.** The same skills, command and Missing Links connector as the marketplace edition, without Exa '
+    '(add Exa\'s own connector from Claude\'s connector directory) and '
     'without three things the Claude directory accepts only from verified publishers: the one-line '
     'session hook, the page kit\'s build code (Node) and the Python tests. Pages are built from the '
     'design system and the card rules carried here. For the build checks, add the marketplace '
@@ -54,6 +54,14 @@ SWAPS = {
         ('`exa-decisions` connector', '`Exa` connector (Exa\'s own, from Claude\'s directory)'),
         ("If the Exa Decisions connector is connected (this plugin's Connectors tab)",
          "If Exa's own connector is connected (added from Claude's connector directory)"),
+        ("the Exa Decisions connector's `web_search_advanced_exa` tool for outside evidence, only when it is connected; and code execution (`Bash` in Claude Code) to run `scripts/bayes.py`.",
+         "Exa's own connector's `web_search_advanced_exa` tool for outside evidence, only when it is connected; and code execution (`Bash` in Claude Code) to run `bayes.py`, saved from `references/bayes.md`."),
+        ("that connecting it is one tap on the plugin's Connectors tab.",
+         "that they can add Exa's own connector from Claude's connector directory."),
+    ],
+    'skills/missing-links-reconcile/SKILL.md': [
+        ("   - a connector: they connect it on this plugin's Connectors tab;",
+         "   - a connector: Missing Links, on this plugin's Connectors tab; Exa, from Claude's connector directory (Customize, then Connectors);"),
     ],
     'skills/atlas-radar/SKILL.md': [
         ('`exa-decisions` connector', '`Exa` connector (Exa\'s own, from Claude\'s directory)'),
@@ -70,6 +78,10 @@ SWAPS = {
         ('**Tools:** `Write`, `Bash` and `storage` connector.', '**Tools:** `Write` and `storage` connector.'),
     ],
     'README.md': [
+        ('- `scripts/bayes.py` is the hardened version:',
+         '- `references/bayes.md` holds the hardened version, as code to save as `bayes.py`:'),
+        ('- A written privacy policy is not published yet. This section covers what the plugin does on your side.',
+         '- The privacy policy is at https://missinglinks.ai/privacy. This section covers what the plugin does on your side.'),
         ('- **Hooks**: one, at the start of a session in Cowork and Claude Code. It prints a single line saying the plugin is installed. It gives Claude no instruction and calls nothing. Claude picks skills by their descriptions: most start when you ask, and the main one is also used at the start of a chat when you keep a Missing Links record.\n',
          '- **Hooks**: none in this edition. Claude picks skills by their descriptions: most start when you ask, and the main one is also used at the start of a chat when you keep a Missing Links record.\n'),
         ('`tests/regression.py` runs the 18 acceptance tests on the probability code.',
@@ -80,15 +92,13 @@ SWAPS = {
         ('`mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude\'s own directory)',
          '`mcp.exa.ai` (only if you add Exa\'s own connector from Claude\'s directory)'),
         ("- **Connectors** (on this plugin's Connectors tab; each person signs in with their own account):",
-         "- **Connectors** (not carried in this edition; see the note at the top):"),
+         "- **Connectors** (Missing Links on this plugin's Connectors tab, each person signs in with their own account; Exa from Claude's directory):"),
         ('  - **Missing Links** (`https://mcp.missinglinks.ai/mcp`): your own Library.',
-         '  - **Missing Links** (marketplace edition only, for now): your own Library.'),
-        ('`mcp.missinglinks.ai` (the Missing Links connector, after you sign in), ', ''),
-        ('- **The Missing Links connector shows no tools.** Open the plugin\'s Connectors tab and sign in. The method still works from your record without it.',
-         '- **No Missing Links connector.** This edition does not carry it yet. The method works from your record without it.'),
+         '  - **Missing Links** (`https://mcp.missinglinks.ai/mcp`, carried here; each person signs in with their own account): your own private space.'),
     ],
     DECLARED: [
-        ('"probe": "python3 -I tests/regression.py skills/missing-links/scripts/bayes.py: 18 of 18"',
+        # The test count changes whenever a test is added, so this one is matched by pattern.
+        (re.compile(r'"probe": "python3 -I tests/regression\.py skills/missing-links/scripts/bayes\.py: \d+ of \d+"'),
          '"probe": "the code in skills/missing-links/references/bayes.md runs and gives a sealed guess"'),
         ('"probe": "node assets/kit/storyboard/build.js build <content.js> <out.html> runs and its checks pass"',
          '"probe": "a page built from the design system shows each card with the method"'),
@@ -139,6 +149,11 @@ def build(dest):
             continue
         text = p.read_text(encoding='utf-8')
         for old, new in SWAPS.get(rel, []):
+            if isinstance(old, re.Pattern):
+                text, found = old.subn(lambda _m, new=new: new, text)
+                if not found:
+                    raise SystemExit(f'build-directory: expected pattern not found in {rel}: {old.pattern[:70]}...')
+                continue
             if old not in text:
                 raise SystemExit(f'build-directory: expected text not found in {rel}: {old[:70]}...')
             text = text.replace(old, new)
@@ -158,26 +173,25 @@ def build(dest):
     pj = json.loads(manifest.read_text())
     pj['icon'] = '.claude-plugin/icon.png'
     pj['privacyPolicyUrl'] = PRIVACY_URL
-    # The listing reads this description: it must not name connectors this edition does not carry.
+    # The listing reads this description: it must not claim connectors this edition does not carry;
+    # it may say where a customer adds one (Exa, from Claude's connector directory).
     carried = ' Carries the Missing Links connector, Exa Decisions and the method\'s skills.'
     if carried not in pj['description']:
         raise SystemExit('build-directory: expected connector sentence not found in plugin.json description')
-    pj['description'] = pj['description'].replace(carried, ' Carries the method\'s skills; Exa is added from Claude\'s connector directory.')
+    pj['description'] = pj['description'].replace(carried, ' Carries the Missing Links connector and the method\'s skills; Exa is added from Claude\'s connector directory.')
     manifest.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
     shutil.copyfile(ICON, dest / '.claude-plugin' / 'icon.png')
     # Exa: the directory lists Exa's own connector, so this edition points to it instead of carrying its own copy.
-    # The Missing Links connector's sign-in is not open to everyone yet, so this edition carries no MCP server (owner's pick, 13 Dec 2026).
-    (dest / '.mcp.json').unlink()
+    # Missing Links: carried again since its sign-in opened to everyone (owner, 15 Dec 2026).
+    mcp = json.loads((dest / '.mcp.json').read_text())
+    mcp['mcpServers'].pop('exa-decisions')
+    (dest / '.mcp.json').write_text(json.dumps(mcp, indent=2) + '\n')
     declared = dest / DECLARED
     d = json.loads(declared.read_text())
     exa = d['connectors']['exa-decisions']
     exa.pop('url'); exa.pop('type', None)
     exa['what'] = "Exa's own connector, added from Claude's connector directory"
-    exa['probe'] = 'web_search_advanced_exa is in the tool list'
-    ml = d['connectors']['missing-links']
-    for k in ('url', 'type', 'sign_in'):
-        ml.pop(k, None)
-    ml['what'] = 'the Missing Links connector: in the marketplace edition only, until anyone can sign in to it'
+    exa['probe'] = "web_search_advanced_exa is in the tool list and comes from Exa's own connector (named Exa); another connector's tool of that name does not count"
     d['files_sha256'] = {
         q.relative_to(dest).as_posix(): hashlib.sha256(q.read_bytes()).hexdigest()
         for q in sorted(dest.rglob('*')) if q.is_file() and q.relative_to(dest).as_posix() != DECLARED}

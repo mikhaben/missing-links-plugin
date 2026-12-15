@@ -68,11 +68,10 @@ Not inside:
 - The plugin does not read Claude's memory or your other chats. It works from what you say in the chat you are in and from the files you point it to.
 - The plugin's own files carry no tracking code. Setup counts your taps only to tell you the number.
 - Hosts the plugin reaches, and nothing else: `mcp.missinglinks.ai` (the Missing Links connector, after you sign in), `mcp.exa.ai` (Exa Decisions, only if you connect it; Exa is a connector listed in Claude's own directory), and `fonts.googleapis.com` with `fonts.gstatic.com` (pages built from the kit ask Google Fonts for two typefaces when they open in a browser: the first host sends the list, the second the font files; without them the page uses your device's own). `github.com` is also named here: the plugin's manifest links its source repository there, and the marketplace you add to install it is hosted there, so Claude fetches the plugin from it when you install or update; the plugin's own files make no request to it. `missinglinks.ai` is named for the same reason: the manifest gives it as the product's website, and the plugin's own files make no request to it. Three things are not on that list, and why: your own Atlas connector is local, written on your computer by the Atlas app when you press Connect, and is not carried in this plugin; your storage (OneDrive or Google Drive) is reached through Claude's own connector that you connect, and the plugin carries no storage address; and the template catalogue that the gap-discovery skill names (`artifacts.market`) has no approved release, so the plugin does not reach it and the skill reads only a catalogue snapshot you supply.
-- The privacy policy is at https://missinglinks.ai/privacy and the terms of use at https://missinglinks.ai/terms. This section covers what the plugin does on your side.
+- A written privacy policy is not published yet. This section covers what the plugin does on your side.
 
 ## Support
 
-- Help and contact: https://missinglinks.ai/support.
 - In any chat, say "report a problem with Missing Links". If you agreed to incident reports at setup, Claude writes the report into your reports folder and shows you what it wrote. If you did not, it writes nothing until you say yes.
 - Reports go to a folder in your own storage that you share. Receipts that show a report was read are not running yet.
 
@@ -83,6 +82,12 @@ Not inside:
 - **A page looks plain.** The two typefaces come from Google Fonts. Where they cannot load, the page uses your device's own and everything else works.
 - **A scheduled check did not run.** A plugin cannot create a schedule by itself. Say "check my setup" and Claude offers each schedule again for you to press Schedule.
 - **Your setup seems out of step with a new version.** Say "is my Missing Links up to date".
+
+## What changed in 0.2.7 (15 Dec 2026)
+
+- The skills call the Missing Links connector's own tools: `ml_index`, `ml_search` and `ml_fetch`. The Atlas app's connector keeps `atlas_index` and `atlas_search`.
+- The Missing Links connector at `https://mcp.missinglinks.ai/mcp` is open to anyone. Each person signs in with their own account and gets their own empty, private space.
+- The directory edition carries the Missing Links connector. Exa is added there from Claude's connector directory.
 
 ## What changed in 0.2.6 (13 Dec 2026)
 
@@ -138,4 +143,4 @@ Not inside:
 - A session-start hook (Cowork and Claude Code only) reminds Claude to read your Missing Links first.
 - The build cache folder is no longer in the zip.
 
-Release: plugin 0.2.6, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.
+Release: plugin 0.2.7, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.
