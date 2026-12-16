@@ -5,19 +5,19 @@ description: "Use when the person says \"run radar\" or asks what is new for an 
 
 # Atlas radar: find what closes an open missing link
 
-**Tools:** `web_search_advanced_exa`, `Exa` connector (Exa's own, from Claude's directory) and `storage` connector.
+**Tools:** `web_search_advanced_exa`, `Exa` connector (Exa's own, from Claude's directory), `missing-links` connector and `storage` connector.
 
-The radar reads the founder's open missing links, searches for what would close each one, and shows only finds that are worth their time. Three good finds for every dud is the bar. The numbers come from the Exa Decisions API, never from Claude's own judgement: if Exa Decisions is not in the session, the radar does not run, and you say so in one line.
+The radar reads the founder's open missing links, searches for what would close each one, and shows only finds that are worth their time. Three good finds for every dud is the bar. The numbers come from the Exa Decisions API, never from Claude's own judgement: if Exa Decisions is not in the session, nothing is scored: say so in one line and offer a text check instead (see "Before searching").
 
 ## Where things live
 - `links.json`: the open links. Each has id, kind (knowledge, connection, awareness, capability, execution, feedback), have, goal, link, doneWhen, cadence (daily or weekly), query, since_days.
 - `run-YYYY-MM-DD.json`: one file per run (a second run the same day adds -b, -c ...).
-- They sit in the person's own Missing Links folder, under `radar/`. Links can also come from the topics the founder picked at setup.
-- Which tool does what: the Exa Decisions connector's `web_search_advanced_exa` tool does every search and gives every score; the person's storage connector reads the record and writes the run file.
+- They sit under `radar/` in the person's record: their hosted space on the Missing Links connector, or their own Missing Links folder. Links can also come from the topics the founder picked at setup.
+- Which tool does what: the Exa Decisions connector's `web_search_advanced_exa` tool does every search and gives every score; the Missing Links connector (`ml_fetch`, `ml_save`) or the person's storage connector reads the record and writes the run file, wherever the record lives.
 
 ## Before searching
 
-Use only the record the person selected. Check that the actual Exa tool schema supports the date filter, highlights and typed decisions. For every search, including source checks, show Exa as recipient and the complete sanitized query, options and questions. Wait for approval for that exact send. If unattended, queue a preview in the approved private record and stop. A schedule never approves a send. If declined, unavailable or unsupported, offer a text check using supplied evidence. Never invent a score. Only save results to the approved folder.
+Use only the record the person selected. Check that the actual Exa tool schema supports the date filter, highlights and typed decisions. For every search, including source checks, show Exa as recipient and the complete sanitized query, options and questions. Wait for approval for that exact send. If unattended, write nothing and send nothing: say in the run's own output which searches you would propose. In a later chat, prepare the preview again for the person to approve each search and each save. Then stop. A schedule never approves a send. If declined, unavailable or unsupported, offer a text check using supplied evidence. Never invent a score. Only save results where the person approved: `radar/` in their hosted space or their own folder.
 
 ## The run (about 15 minutes)
 0. Read the record first: the newest decisions register head (never a file titled "superseded") and every lane file written since the last run. A link whose record changed is rebuilt from the record. Write what changed as `record_changes`, each with its time and file.

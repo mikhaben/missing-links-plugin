@@ -5,9 +5,9 @@ description: "Use when Missing Links is set up or updated, when the morning chec
 
 # Keep Missing Links in step
 
-**Tools:** `storage` connector.
+**Tools:** `missing-links` connector and `storage` connector.
 
-The plugin declares what a Missing Links setup has: `references/declared.json`. It is the source of truth for the part that is the same for everyone. The person's own data never lives in the plugin: it lives in their own storage, in the "Missing Links" folder, and `manifest.json` there records what their setup actually has.
+The plugin declares what a Missing Links setup has: `references/declared.json`. It is the source of truth for the part that is the same for everyone. The person's own data never lives in the plugin: it lives where they chose: their hosted space on the Missing Links connector, or the "Missing Links" folder in their own storage. `manifest.json` there records what their setup actually has.
 
 Every line in `declared.json` is an ability with a test, not just a file. A line with `on_missing: stop` that fails its test stops the work it serves.
 
@@ -19,12 +19,12 @@ Every line in `declared.json` is an ability with a test, not just a file. A line
 4. Show one card: what is in step, what is missing or different, and for each fix the one tap it needs. Smallest fix first.
 5. Stop here for report-only checks. Otherwise fix only changes the person approves individually.
    - a connector: Missing Links, on this plugin's Connectors tab; Exa, from Claude's connector directory (Customize, then Connectors);
-     This route applies only to bundled connectors. For Gmail, Google Calendar, Google Drive and Microsoft 365 use Claude’s own connector settings. For Atlas use the desktop app. Offer a helper only for a specific need. Check the actual capability, not just a tool name.
+     For Gmail, Google Calendar, Google Drive and Microsoft 365 use Claude’s own connector settings. For Atlas use the desktop app. Offer a helper only for a specific need. Check the actual capability, not just a tool name.
    - a schedule: describe it in this conversation with its name, how often, and its instructions from `schedules` here, word for word; they confirm and press Schedule. The plugin cannot make a schedule by itself;
    - the record: write the missing file the method names (pack section 7).
    - something this version dropped: for each line under `retired` in `declared.json` that the person still has (an old schedule, an old skill copy, an old file in their Missing Links folder), say what it was and why it went, and remove it only on their yes. Never remove the person's own data.
-6. Only after a confirmed change, compare version and installed schedules with `manifest.json`. If the fields differ and the person approves, update them and `checked_at` together once. Never write for a timestamp alone. Say what could not be checked.
+6. Compare `plugin` (this version) and the installed schedules with `manifest.json`. Offer each field that differs on its own line, and update only the ones the person says yes to, with `checked_at`. Never write for a timestamp alone. Say what could not be checked.
 
-**Which tool does what:** a probe looks either at the tool list (is a tool from the named connector there, such as `atlas_index` or `web_search_advanced_exa`) or at a file in the person's record. The record, `manifest.json` included, is read and written through the person's storage connector.
+**Which tool does what:** a probe looks either at the tool list (is a tool from the named connector there, such as `atlas_index` or `web_search_advanced_exa`) or at a file in the person's record. The record, `manifest.json` included, is read and written where the person keeps it: their hosted space through the Missing Links connector (`ml_fetch`, `ml_save`), or their own storage through its connector. In the hosted space each record file is one saved item whose title is its path, for example `manifest.json` or `radar/links.json`: find it with `ml_index`, open it with `ml_fetch`, and save it with `ml_save` reusing the slug from that item's `ml_index` reference, so it replaces the item instead of adding a second one.
 
 Nothing is sent, shared, bought or connected without the person's yes for that one thing. Doing this twice changes nothing the second time.

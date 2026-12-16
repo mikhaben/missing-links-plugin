@@ -37,4 +37,3 @@ One missing fact at a time, found where the person already keeps it, and read on
 
 - `JIT-CONTEXT.md`: the full procedure, the three gates and a worked example.
 - `ATLAS-CORE.md`, if available (it ships with the `atlas-gap-discovery` skill, under `references/`): read it for the wider procedure this skill is one part of.
-- `TESTS.txt`: the cases this skill was checked against.

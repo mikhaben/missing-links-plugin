@@ -63,6 +63,9 @@ SWAPS = {
         ("   - a connector: they connect it on this plugin's Connectors tab;",
          "   - a connector: Missing Links, on this plugin's Connectors tab; Exa, from Claude's connector directory (Customize, then Connectors);"),
     ],
+    'skills/atlas-context-discovery/SKILL.md': [
+        ('- `TESTS.txt`: the cases this skill was checked against.\n', ''),
+    ],
     'skills/atlas-radar/SKILL.md': [
         ('`exa-decisions` connector', '`Exa` connector (Exa\'s own, from Claude\'s directory)'),
     ],
