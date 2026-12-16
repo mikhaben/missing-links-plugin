@@ -341,10 +341,10 @@
  ],
  "files_sha256": {
   ".claude-plugin/icon.png": "a4c5935b29b39c30247310957b486fa979c0bbdc86f6e20ff21d225f04275eb1",
-  ".claude-plugin/plugin.json": "1b22a37564ffe61aa6421da42b7575991a3a4110cf2e9f1d775d4a2a315fdfba",
+  ".claude-plugin/plugin.json": "1978f2dc292461485a80e281dd4f749165baf23ff2af90f4cc71fe7551391d28",
   ".mcp.json": "56dfc4a647e3a3989d53600ba33e16d9e7e817518c151c31665b3cdd9d188902",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "5805d3b5f47da45f6c62dac3e7e7f9b912a5cb2477fca38f33cbceda2f2c2c70",
+  "README.md": "2c6911703c7359c14ec522ec9ace0970ab3af8a86b5814391c7e21489355021b",
   "commands/setup.md": "2f7d65196fe88f3276f9b69ce5277f6958bc285f6be3ec001bc28b34b45e7874",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
   "skills/atlas-context-discovery/README.md": "a8866347d7594332885fc54624f9639fc118d50cd788368ed0deea5467bb7b16",

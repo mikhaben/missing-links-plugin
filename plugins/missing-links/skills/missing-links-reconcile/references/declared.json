@@ -341,10 +341,10 @@
   "0.1.1: /setup fixed, Exa tool named, hardened Bayes core, pick and outcome sealed apart, start-of-session reminder"
  ],
  "files_sha256": {
-  ".claude-plugin/plugin.json": "0c7c584febe45cfa494edb1df0b9f25d7a1ac81bac6e77a02ce5f86f2657388e",
+  ".claude-plugin/plugin.json": "6e3b4706682ee169d2dee8286140c39a25f8d752638259dc4b7f0e3f98d7819a",
   ".mcp.json": "6af06ca09eb4859e7bae80cc77d2b4b643ebe472d4ed25649f235310ef3d587b",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "63494fca69e9d30c952d4f895f99db7e6e25c3f082079a465c08b92047052941",
+  "README.md": "620363adaeb2796260e12bd79f4948977554f43b3caba252289f855d6d361feb",
   "commands/setup.md": "8b8b6f7019a34ae28befb6ce2edc80d1fc4263495cbf5eb3b7e432c5a60a36d0",
   "hooks/hooks.json": "2f51effeec6122cbf570ad40574ac0d3825827fbf6a40942cf5399b4f3937207",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
