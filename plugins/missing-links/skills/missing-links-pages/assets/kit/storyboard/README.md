@@ -52,4 +52,4 @@ Every decide card with a `rubric` uses Rubric v4 (`rubric4.part.js`, which build
 - `ml:{have,goal,link,closed,by}` adds the missing-link picture under the choices.
 - Build gate: every choice needs at least one voice (a person or `you`) with lean +1 on it, or the build fails.
 - `compose.js` builds a storyboard from cards on other pages (recipe of 'path#id>newId' refs); `kinds.part.js` draws the 15 kinds.
-Example recipe: Drive Clean Room projects/atlas-studio/state/decide-one-r2-src.tgz, pages/one.js.
+For example, `cards: ['pages/content.js#intro>opening']` takes the intro card from a file relative to the recipe and renames it opening.
