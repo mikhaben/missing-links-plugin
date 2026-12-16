@@ -37,7 +37,7 @@ Nothing. Missing Links is free for good, and nothing of yours is locked. The Atl
   - **Exa Decisions** (optional): typed probabilities from web evidence, used as one source among others. It needs an Exa sign-in.
   - **Helpers** (optional, each with its own sign-in): **Notion** for notes and plans, **Asana** to turn a decided call into a dated task, **HubSpot** for the people and deals behind a decision. Claude's own Gmail, Google Calendar, Google Drive and Microsoft 365 connectors help too; they are in Claude's settings, not in this plugin. Claude offers a helper only when an open missing link needs it, and connects nothing without your yes.
 - **Skills**:
-  - **missing-links**: the method, the record format and the cards (boot pack r5), the setup in as few taps as possible, incident reports (only after your yes), and plain-word odds.
+  - **missing-links**: the method, the record format and the cards (boot pack r5), the setup in as few taps as possible, reports drafted in chat for you to send yourself, and plain-word odds.
   - **kdd-bisociation**: finds links between two areas nobody has connected, and tests each one.
   - **atlas-gap-discovery**: when the gap is a capability, looks for an existing template before anything is built.
   - **atlas-decision-storybook**: walks a big choice through, then carries out and keeps what you approved.
@@ -61,7 +61,7 @@ Not inside:
 
 ## Privacy and your data
 
-- Your record lives in a folder named "Missing Links" in your own storage (for example OneDrive). Your Claude writes it after your yes.
+- Your record lives where you choose: in your private space on the Missing Links connector, or, if you want, in a folder named "Missing Links" in your own storage (for example OneDrive). Your Claude writes it after your yes.
 - Reports and requests stay as drafts in chat. You review each one and decide whether to deliver it.
 - The hosted connector uses WorkOS sign-in and stores pages, boards, decisions, outcomes, taps and words you choose to save on Microsoft Azure in Singapore. It reads and searches your private space. This is separate from your local Atlas Library and optional record folder.
 - Exa receives only searches you review and approve individually, including any options and questions. Without the required tools you can work from evidence you supply.
@@ -75,7 +75,7 @@ Not inside:
 
 ## Support
 
-- Ask for a draft in chat. Review it before deciding whether to send it to support@missinglinks.ai.
+- Ask for a draft in chat. Review it before deciding whether to send it to Missing Links support (missinglinks.ai/support).
 
 ## Troubleshooting
 
@@ -84,6 +84,18 @@ Not inside:
 - **A page looks plain.** The two typefaces come from Google Fonts. Where they cannot load, the page uses your device's own and everything else works.
 - **A scheduled check did not run.** A plugin cannot create a schedule by itself. Say "check my setup" and Claude offers each schedule again for you to press Schedule.
 - **Your setup seems out of step with a new version.** Say "is my Missing Links up to date".
+
+## What changed in 0.2.10 (16 Dec 2026)
+
+- Upgrading from 0.2.8: the morning check offers to stop sharing the old reports folder (your files in it stay yours) and to replace the old wording of the morning check and radar.
+- Reports never include anything from your record, even paraphrased.
+- The bisociation skill checks each idea against evidence you approve; it runs nothing on live systems by itself.
+
+## What changed in 0.2.9 (15 Dec 2026)
+
+- Setup starts in chat: your hosted space, your own storage and Atlas on your computer are told apart, and no Microsoft account is needed.
+- You review the exact Exa question and any helper action before it runs. Unattended radar only previews, and the morning check only reads.
+- Feedback stays in chat for you to review before anything is sent.
 
 ## What changed in 0.2.8 (15 Dec 2026)
 
@@ -149,4 +161,4 @@ Not inside:
 - A session-start hook (Cowork and Claude Code only) reminds Claude to read your Missing Links first.
 - The build cache folder is no longer in the zip.
 
-Release: plugin 0.2.8, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.
+Release: plugin 0.2.10, carrying boot pack r5 (9 Dec 2026) with the 12 Dec change to section 14 (free). Public, source-available under FSL-1.1-ALv2.

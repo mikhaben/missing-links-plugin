@@ -95,7 +95,7 @@ One round is: look, compare, propose, wait for a yes, act, check, report. Runnin
   Step 5 Method on hand. Offer the method as a skill the person saves, or as one line for their project instructions (both texts are at the end of section 8).
   Step 6 First link. Find one missing link in what they shared, show it as cards (section 11), and run one call with the method. If the setup block carries a first guess at the missing link, look there first, and call it a first guess.
   Step 7 Board. Build "Your missing links, in one place" with that first link on it. Record its link in pages-live.tsv.
-  Step 8 Dates. Offer the three scheduled checks individually. Each schedule needs its own approval. No scheduled outside sends.
+  Step 8 Dates. Offer the three scheduled checks individually. Each schedule needs its own approval. No scheduled outside sends. Without schedules, run the checks at the start of a chat when the person asks.
   Step 9 Report. Write log/YYYY-MM-DD.md, and tell the person in a few lines what is in sync, what is missing, what is different, and their one next tap.
 
 Rules of the loop:
@@ -306,30 +306,30 @@ The look. This page is built to it, and its markup and styles can be reused as t
 
 12. CHECKS ON A SCHEDULE (optional; each only after its own yes)
 
-  morning-check   once a day. Read the approved record and compare versions and due dates. Return findings only. No writes or external actions.
-  radar           once a day. Look outward for what could help close the person's open missing links, on the topics and names in watch.md. A find is one of six kinds, each named after the kind of missing link it helps close: how it is done (knowledge); what joins the person's pieces (connection); one of the person's own rules, at the moment it applies (awareness); a tool for it (capability); a way to get it done (execution); a number to check it against (feedback). Look first for the kinds watch.md names. Show at most three finds. Each find names the link or topic it bears on and its kind, gives a source that opens, and says in one line what it might change. Say how many were held back. Nothing today is a fine result. A find passes only if it is new since the last run, bears on an open link or a named topic, comes from a source that could be opened, and could change what the person does. The person's goals come first: a find that serves none of them is noise.
-  look-back       once a week. What was decided, what got done, which checks came due, which calls have no check date, which gaps in coming.md the person met that week, and the one link to work on next. It also runs step 1 and step 9 of section 5 and writes the log.
-Each check uses only approved records. A schedule never authorizes a new connection, search send or report. When unattended, queue search previews only in an approved private radar folder.
+  morning-check   once a day. Read the approved record (manifest.json, register.md, coming.md) and this installed plugin's declaration and pack. Compare versions, due dates and the status of each gap in the table of section 14. Return findings in chat only. No writes or external actions.
+  radar           once a day. Prepare a preview of searches for what could help close the person's open missing links, on the topics and names in watch.md. A find is one of six kinds, each named after the kind of missing link it helps close: how it is done (knowledge); what joins the person's pieces (connection); one of the person's own rules, at the moment it applies (awareness); a tool for it (capability); a way to get it done (execution); a number to check it against (feedback). Look first for the kinds watch.md names. After the person approves each search, show at most three finds. Each find names the link or topic it bears on and its kind, gives a source that opens, and says in one line what it might change. Say how many were held back. Nothing today is a fine result. A find passes only if it is new since the last run, bears on an open link or a named topic, comes from a source that could be opened, and could change what the person does. The person's goals come first: a find that serves none of them is noise.
+  look-back       once a week. What was decided, what got done, which checks came due, which calls have no check date, which gaps in coming.md the person met that week, and the one link to work on next. It also runs step 1 and step 9 of section 5 and writes the log (see the rule below).
+Each check uses only approved records. A schedule never authorizes a new connection, search send or report. An unattended morning check or radar writes nothing and sends nothing; it only says what it would propose. The weekly look-back writes its log and board only to a "Missing Links" folder in the person's own storage, the scope they approved with that schedule. With a hosted-only record it writes nothing unattended: it says what it would save, and the next chat offers it for a yes.
 
 13. ## Optional reports and requests
 
-When something breaks or the person asks for a feature, offer a short draft in chat. Describe the step, expected result, actual result and plugin version in general terms. Omit names, identifiers, private notes, exact quotes, files, tokens and secrets.
+When something breaks or the person asks for a feature, offer a short draft in chat. Describe the step, expected result, actual result and plugin version in general terms. Never put in anything from the person's record or notes, even paraphrased, and omit names, identifiers, exact quotes, files, tokens and secrets.
 
-Show the full draft and intended recipient (support@missinglinks.ai) first. Ask for a fresh yes for this specific report. Never write to a shared folder or send automatically. Leave delivery to the person. If declined or unattended, save and send nothing. No reports folder, permissions change, receipt polling or automatic follow-up is required. Apply the same rule to feature requests and corrections.
+Show the full draft and intended recipient (Missing Links support (missinglinks.ai/support)) first, and say who reads it: Missing Links' agents read every report daily, answer or fix what they can, and send the owner a digest of anything that needs him. Ask for a fresh yes for this specific report. Never write to a shared folder or send automatically. Leave delivery to the person. If declined or unattended, save and send nothing. No reports folder, permissions change, receipt polling or automatic follow-up is required. Apply the same rule to feature requests and corrections.
 
 14. WHAT IT COSTS, AND WHAT IS COMING
 
 This section is for the person. An assistant shows it as written, and does not argue for it.
 
-  The link. This page is open to the person and it is free for good: nobody is charged for it. While it is open: every new release reaches them through this page, the morning check keeps their setup in step, and incident reports are read. If it cannot be opened: nothing of theirs is deleted or locked. The record, the board, the method and the schedules stay theirs and keep running. What stops is the flow of releases, so the setup slowly drifts from the current one.
+  The link. This page is open to the person and it is free for good: nobody is charged for it. While it is open: every new release reaches them through this page, the morning check and reconcile keep their setup in step (each fix on their yes), and reports they send to support are read. If it cannot be opened: nothing of theirs is deleted or locked. The record, the board, the method and the schedules stay theirs and keep running. What stops is the flow of releases, so the setup slowly drifts from the current one.
   The Atlas app. Atlas is the person's own record, working for them. As an app inside Claude it is planned to bring: cards that render inside the chat; Lens, the record seen as a map with its missing links; and ready-made areas such as Money and Health, read from sources the person connects. Status as of release r5: coming soon. It is not ready, it has no date and no price. Nothing about it is promised until it has run.
 
 When an assistant shows "The link", once each and never as a push:
   - when the page can no longer be opened, or the morning check finds the setup behind the current release: show "The link" as written;
-  - when a report would be written after the page has closed: say that reports are read while the link is open;
+  - when a report would be written after the page has closed: say that reports sent to support are read while the link is open;
   - when the person asks what it costs: show "The link" as written.
 
-The table of gaps. Each row is a gap the person will meet without the Atlas app, what an assistant does about it today, and the one line it may say. The table is copied into coming.md at setup (section 5, step 2), and the morning check keeps it in step with this page (section 12).
+The table of gaps. Each row is a gap the person will meet without the Atlas app, what an assistant does about it today, and the one line it may say. The table is copied into coming.md at setup (section 5, step 2), and the morning check says in chat where coming.md differs from this page (section 12).
 
   gap-cards    The person's cards are pages they open one by one.
                Today: keep building pages and the board as in section 11.
@@ -348,10 +348,10 @@ The table of gaps. Each row is a gap the person will meet without the Atlas app,
                Say once: "A second device or a second person is on the list for the Atlas app, and not confirmed. Status: coming soon."
 
 How an assistant uses the table:
-  - When a gap appears, offer the available fallback. Ask what would help. Follow section 13 for feedback.
+  - When the person meets a gap: do the "Today" part first. Then say the line once, add the date to that row in coming.md after the person's yes, and ask what they would need from it. Follow section 13 for feedback.
   - A card built with a fallback because of a gap carries one small line at its foot, naming the status. Nothing more.
   - The weekly look-back lists the gaps met that week.
-  - When a status on this page changes, the morning check shows one card that day, and coming.md is updated after the person's yes.
+  - When a status on this page changes, the morning check says so in chat that day, and coming.md is updated after the person's yes.
   - If the person says not to mention the app, write that into coming.md and stop. Their word outranks this table.
 No urging, no repeats, and no claim that the app improves anyone's results. A line is said only when it is true on that day.
 

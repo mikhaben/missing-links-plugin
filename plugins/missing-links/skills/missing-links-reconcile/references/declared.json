@@ -1,9 +1,9 @@
 {
  "schema": "missing-links/declared@1",
  "plugin": "missing-links",
- "version": "0.2.9",
+ "version": "0.2.10",
  "made": "2026-12-15",
- "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives in their storage, recorded in their manifest.json.",
+ "what": "The declared state of a founder's Missing Links setup: the part that is the same for everyone. The person's own data is never here; it lives where they chose (their hosted space on the Missing Links connector, or their own storage), recorded in their manifest.json.",
  "abilities": [
   {
    "id": "start",
@@ -50,15 +50,16 @@
   },
   {
    "id": "setup",
-   "what": "Set up the person's record in their own storage",
+   "what": "Set up the person's record in their hosted space or, if they choose, their own storage",
    "skills": [
     "missing-links"
    ],
    "connectors": [
+    "missing-links",
     "storage"
    ],
-   "probe": "/setup reaches references/setup.md and the record folder holds manifest.json",
-   "on_missing": "stop and ask for the one storage connector"
+   "probe": "/setup reaches references/setup.md and the record (hosted space or folder) holds manifest.json",
+   "on_missing": "carry on in chat; offer the hosted space, or one storage connector if they want their own folder"
   },
   {
    "id": "find-missing-link",
@@ -171,9 +172,10 @@
    "tools": [
     "ml_index",
     "ml_search",
-    "ml_fetch"
+    "ml_fetch",
+    "ml_save"
    ],
-   "probe": "a tool from the connector named `missing-links` is in the tool list (the Atlas app's own connector also has atlas_* tools, so a tool name alone does not say which one answered)",
+   "probe": "`ml_index`, `ml_search`, `ml_fetch` and `ml_save` from the connector named `missing-links` are in the tool list (the Atlas app's own connector also has atlas_* tools, so a tool name alone does not say which one answered)",
    "on_missing": "carry on from the record; say once it is one tap to connect"
   },
   "exa-decisions": {
@@ -192,9 +194,9 @@
   "storage": {
    "kind": "connector",
    "what": "OneDrive or Google Drive, the person's own",
-   "required": true,
-   "probe": "the Missing Links folder with manifest.json opens",
-   "on_missing": "stop and ask for the one storage connector"
+   "required": false,
+   "probe": "the Missing Links folder with manifest.json opens (only if the person chose their own storage)",
+   "on_missing": "carry on: the record can live in the hosted space, or the work stays in chat"
   },
   "notion": {
    "kind": "connector",
@@ -256,7 +258,7 @@
   {
    "name": "Missing Links morning check",
    "how_often": "daily",
-   "instructions": "Read only my approved manifest and register. Compare the installed declaration with my setup in report-only mode. Return due dates and missing or changed items in chat. Make no writes or outside requests.",
+   "instructions": "Read only my approved manifest, register and coming.md, where my record lives (through the Missing Links connector or my own storage). Compare this installed plugin's declaration and pack with my setup in report-only mode, including the status of each gap. Return due dates and missing or changed items in chat. Make no writes and send nothing anywhere else.",
    "probe": "manifest.json schedules lists it",
    "most_important": true,
    "note": "Was an update check; since the marketplace sync delivers new versions (claude.com/docs/plugins/overview, checked by the gap-round thread 10 Dec), the daily job checks drift between the installed version and the person's setup."
@@ -295,9 +297,37 @@
   "The author's own skills, register, lanes, Lattice and rebuild files: his, not a founder's",
   "Kit exemplars: example storyboards about the author's own business"
  ],
- "retired": [],
- "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.4 retires nothing on the person's side.",
+ "retired": [
+  {
+   "name": "Missing Links · reports folder",
+   "was": "a folder in the person's storage, shared with the author, for incident reports (0.2.8 and earlier, setup change 5)",
+   "why": "from 0.2.9 a report is a draft in chat that the person sends to Missing Links support (missinglinks.ai/support) themselves; nothing is written to a shared folder",
+   "since": "0.2.10",
+   "probe": "the folder named \"Missing Links · reports\" is still shared with the author, or manifest.json still has a `reports` value",
+   "note": "Offer to stop sharing the folder and to clear the `reports` value in manifest.json. Never delete the files in it: they are the person's and stay where they are."
+  },
+  {
+   "name": "Missing Links morning check, 0.2.8 wording",
+   "was": "the daily morning check that put review cards on the board and read the reports lane",
+   "why": "from 0.2.9 the morning check only reads and reports in chat",
+   "since": "0.2.10",
+   "probe": "manifest.json lists \"Missing Links morning check\". A schedule's wording cannot be read from the record, so this is read-only: in a chat, show the person `was_instructions` and ask them to compare; it is STILL THERE only if they say it matches. In an unattended run mark it UNKNOWN and change nothing. Write nothing for the answer itself; it is settled when the person replaces the wording or says to keep their own.",
+   "note": "Offer the new wording word for word; the person replaces the task's instructions.",
+   "was_instructions": "Run the morning-check of the Missing Links method (skills/missing-links/references/boot-pack-r5.md section 12). Start cold: read manifest.json and register.md in my Missing Links folder first. Then a drift check: run the missing-links-reconcile skill in report-only mode, comparing this plugin's declared.json (new versions arrive through the plugin marketplace's own sync) with my setup in manifest.json. Put one card on my board for each line that is MISSING or DIFFERENT, with what changed, and change nothing until I say yes. Write only to my board and record. Send, share, buy or connect nothing."
+  },
+  {
+   "name": "Missing Links radar, 0.2.8 wording",
+   "was": "the daily radar that searched Exa unattended and wrote cards to the board",
+   "why": "from 0.2.9 an unattended radar only prepares a preview; every search waits for the person's approval",
+   "since": "0.2.10",
+   "probe": "manifest.json lists \"Missing Links radar\". A schedule's wording cannot be read from the record, so this is read-only: in a chat, show the person `was_instructions` and ask them to compare; it is STILL THERE only if they say it matches. In an unattended run mark it UNKNOWN and change nothing. Write nothing for the answer itself; it is settled when the person replaces the wording or says to keep their own.",
+   "note": "Offer the new wording word for word; the person replaces the task's instructions.",
+   "was_instructions": "Run the atlas-radar skill on my open missing links (radar/links.json) and on the topics and names in watch.md in my Missing Links folder, chosen at setup. Start cold: read manifest.json and register.md first. Needs Exa Decisions; if it is not connected, say so in one line and stop. At most three finds. Write only to my radar folder, board and record. Send, share, buy or connect nothing."
+  }
+ ],
+ "retired_note": "What an earlier version set up on the person's side and this version no longer wants (a schedule, a skill copy, a file in their Missing Links folder). Each line: {name, was, why, since, probe}. Reconcile marks each GONE or STILL THERE and removes it only on their yes. Files inside the plugin itself need no line: the plugin's own update replaces them. 0.2.10 retires the shared reports folder and the 0.2.8 wording of two schedules.",
  "changes": [
+  "0.2.10: retires the shared reports folder and the 0.2.8 wording of the morning check and radar (offered on a yes, files kept); reports carry nothing from the record; one procedure in the bisociation skill",
   "0.2.9: separate hosted storage from optional folders, review each outside request, keep feedback in chat and morning checks read-only",
   "0.2.8: helpers: Notion, Asana and HubSpot carried as optional connectors, Claude's own Gmail, Google Calendar, Google Drive and Microsoft 365 named; the gap skill offers one only when an open missing link needs it, and connects nothing without a yes",
   "0.2.7: the skills call the Missing Links connector's own tools (ml_index, ml_search, ml_fetch); the connector is open to anyone, each person in their own space; the directory edition carries it, with Exa added from Claude's connector directory",
@@ -311,10 +341,10 @@
   "0.1.1: /setup fixed, Exa tool named, hardened Bayes core, pick and outcome sealed apart, start-of-session reminder"
  ],
  "files_sha256": {
-  ".claude-plugin/plugin.json": "273aa4b161966f39447cc25c93cbd1f4cc9fd04c4e19288c8cb8022179841db7",
+  ".claude-plugin/plugin.json": "0c7c584febe45cfa494edb1df0b9f25d7a1ac81bac6e77a02ce5f86f2657388e",
   ".mcp.json": "6af06ca09eb4859e7bae80cc77d2b4b643ebe472d4ed25649f235310ef3d587b",
   "LICENSE": "4c889fcc1e4b53e4a0c5c03f1055d06ab768203af3f06c49581adaf97ddd0d25",
-  "README.md": "941d57ed1b6bb34227adc3259af1ddd70b74013778b60d174282a96b15dd9c54",
+  "README.md": "63494fca69e9d30c952d4f895f99db7e6e25c3f082079a465c08b92047052941",
   "commands/setup.md": "8b8b6f7019a34ae28befb6ce2edc80d1fc4263495cbf5eb3b7e432c5a60a36d0",
   "hooks/hooks.json": "2f51effeec6122cbf570ad40574ac0d3825827fbf6a40942cf5399b4f3937207",
   "skills/atlas-context-discovery/JIT-CONTEXT.md": "fc627f7e97353cb15f98b93ff30c1d07412422fb13d7eb2d06fb16e787e0f7c1",
@@ -325,18 +355,8 @@
   "skills/atlas-decision-storybook/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
   "skills/atlas-gap-discovery/SKILL.md": "c18bf2eef1bfc080c76c442d310233fde859d250a82c57875c6933175b407996",
   "skills/atlas-gap-discovery/references/ATLAS-CORE.md": "5a551d2a2767d2191f4b11f6649c3b34f4a4896206e7d65ac4d77435a7a7d268",
-  "skills/atlas-radar/SKILL.md": "d9f0f5c696ef7d20fe0c2cf4969dfdf23c4eb6622790880f49420295238cf95c",
-  "skills/kdd-bisociation/SKILL.md": "6ef81b4005cd3a8c2024157a93707c6f76ec60b5fc81e5f3f41e71c83911c867",
-  "skills/missing-links/SKILL.md": "3b7afc7d4e1b04631742023d82c32bfe9e623ab8c0ac4209d9103d8ccc4f2ce7",
-  "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
-  "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
-  "skills/missing-links/references/boot-pack-r5.md": "9a61e3c1dedff1837aa7983dc992cd316d03a2b9b1c0b9175d943d9c362a23fe",
-  "skills/missing-links/references/onboarding.md": "1815950825cb35e4aa06abb3a7a7b4ea633976a1913782d385bf07938c75c1ba",
-  "skills/missing-links/references/plain-words.md": "05d7f80ac8c5291e7d82a0f81843a1932f8713e957c78675b4081c5e0b57c1ea",
-  "skills/missing-links/references/report.md": "4f665f0abcc2132e32d4cec6821d531b4c68953bd19d15cb21cf9609171bb7dd",
-  "skills/missing-links/references/setup.md": "130b2df2bdfc40958118231423b23a8306208086955b94d34a7111e3566ae22d",
-  "skills/missing-links/references/words.md": "51cb92fb2d5d3faf19a9604ed3b87b1ef78c9f52933d6fe2fcb45f2c1b2e3494",
-  "skills/missing-links/scripts/bayes.py": "664f4d6149a1c573a79326cec428fd09c8adeb945e0308ba01eb7271da6311cc",
+  "skills/atlas-radar/SKILL.md": "61ec99bf244e1d836375efef99af3baa515b180a4aea58414c48ee5c7b726f8c",
+  "skills/kdd-bisociation/SKILL.md": "a65eec69626230d3cb0aa71a8b85ab0abf78c7588880fa5e4ba0122f8021d570",
   "skills/missing-links-pages/SKILL.md": "578d549e67eec03bcb5e6e8c30e9c0d47df7fc1e025d920d9cd96076ec12e4d4",
   "skills/missing-links-pages/assets/design-system/README.md": "6254ca40e283aab48827139fbc4a3f3fa46702c5d2bd1739e41b027ae27678a2",
   "skills/missing-links-pages/assets/design-system/assets/Logos/README.md": "cb32a876d3bd03d79b7c6b5c6e7026aefeb08aaa64e1a756b2741ee728b426ec",
@@ -377,6 +397,8 @@
   "skills/missing-links-pages/assets/design-system/guides/4-the-buttons.md": "09d18045f82b82dfd13389016615034b99075fd380814a1f5687f28226271c80",
   "skills/missing-links-pages/assets/design-system/guides/5-start-here.md": "7b893dd8c51fb8b1bfdb218910208f1d718c02ab022fc39c6819f2c02fbc2191",
   "skills/missing-links-pages/assets/design-system/tokens.json": "045c3762422fa688a34f4f0501b047c25b15d05362a8de234ecb96bd95ade71a",
+  "skills/missing-links-pages/assets/kit-tools/force_light.py": "88b4d3cf2c5f10adfa323b70209e72053526d2082b69f36b206fbc4e78333c0a",
+  "skills/missing-links-pages/assets/kit-tools/make_content.py": "cc915214fe221cf84bd18de405bf33832de54fa982a95caaab0b19d6284063c5",
   "skills/missing-links-pages/assets/kit/START-PACK.md": "5bee2f5018ffb1146a0389e57cb3eab737bf3c312bb8fdc8ca35f6c24d3abade",
   "skills/missing-links-pages/assets/kit/atlas-close/README.md": "5d98dbfbde0db2aaa086fdef9f8d1d8ee72555dbc6439ab6f990ff07c28deef8",
   "skills/missing-links-pages/assets/kit/atlas-close/atlas-close-v1.js": "b004295a6341fe31092f2407be6b02520f6c264f37f6a093a363596e32751490",
@@ -414,9 +436,17 @@
   "skills/missing-links-pages/assets/kit/storyboard/starter-content.js": "1de013c5bffd172c9c950fe7b30b96486dcd24b15325b5f12d0db630c56d1dfe",
   "skills/missing-links-pages/assets/kit/storyboard/template.html": "f3def6179ec30e769a312e0df9daf85cdb6262b3c5efe7933d45457ba8ed43dc",
   "skills/missing-links-pages/assets/kit/storyboard/voice.js": "f87cd7b1c13756e5ae5a08750b4f9fedb669721ff570247805676a957547353d",
-  "skills/missing-links-pages/assets/kit-tools/force_light.py": "88b4d3cf2c5f10adfa323b70209e72053526d2082b69f36b206fbc4e78333c0a",
-  "skills/missing-links-pages/assets/kit-tools/make_content.py": "cc915214fe221cf84bd18de405bf33832de54fa982a95caaab0b19d6284063c5",
-  "skills/missing-links-reconcile/SKILL.md": "5f03a317d8221bea52284690e08537a2bf0d197c03a1efd3a7fb54f79cdd5cbd",
+  "skills/missing-links-reconcile/SKILL.md": "f52007b7f57c07f8cea07941e372b1f2ac6943cbc7665b5016a7386c2d0fd237",
+  "skills/missing-links/SKILL.md": "b5856ee3953231f5ff1fc697d3f92508b5ff8b32853b811fd09c6a56f66b4fdd",
+  "skills/missing-links/references/atlas-library.md": "752a60db8de19c31af2acb6591ae1b9a2b8e6f8d47643858b1e43e7b2cbaa431",
+  "skills/missing-links/references/atlas-setup.md": "35fd1ed256701d393d16bcfac47eb7367938748a70d86d067858535cf38837c8",
+  "skills/missing-links/references/boot-pack-r5.md": "d99f08f0f33aef21682e1e3913d15fdb32eb21578b974244a3726f0e216e67d5",
+  "skills/missing-links/references/onboarding.md": "d3602d4dde92f583e55123fcf28f523fe93e20d1e4041875558ed2fc461d5aa6",
+  "skills/missing-links/references/plain-words.md": "05d7f80ac8c5291e7d82a0f81843a1932f8713e957c78675b4081c5e0b57c1ea",
+  "skills/missing-links/references/report.md": "40ea75778b0882248c49e51f2cc85f63682bb8d5ec79449bf063e46943153c3d",
+  "skills/missing-links/references/setup.md": "a332a21823bb6f5277740ca6247fdb2e5d534587be720ac5f9d826eb0d917a01",
+  "skills/missing-links/references/words.md": "60125850cbe4b23754d7f85f843b2fa915233133d70ed940856a119fb6b25366",
+  "skills/missing-links/scripts/bayes.py": "664f4d6149a1c573a79326cec428fd09c8adeb945e0308ba01eb7271da6311cc",
   "tests/regression.py": "01c7f85846bc2c127389fc6de2f023956c1850ce974c6d8be35a37a1750436fd",
   "tests/test_listing.py": "ea59abe5f5a9513b3e70a68f06d143f2938a40a6bc5bfd78b850d5ea2ea35ccd"
  }
