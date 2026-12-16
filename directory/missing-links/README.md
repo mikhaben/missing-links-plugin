@@ -2,7 +2,7 @@
 
 > **Directory edition.** The same skills, command and Missing Links connector as the marketplace edition, without Exa (add Exa's own connector from Claude's connector directory) and without three things the Claude directory accepts only from verified publishers: the one-line session hook, the page kit's build code (Node) and the Python tests. Pages are built from the design system and the card rules carried here. For the build checks, add the marketplace `missinglinks-ai/missing-links-plugin` (https://github.com/missinglinks-ai/missing-links-plugin).
 
-Missing Links helps you find the one missing link between where you are and a goal you care about. You then decide it with your own principles and real evidence, and check later whether the decision held. Everything is set up in your own Claude and your own storage. The author cannot see your record.
+Missing Links finds the missing links in your goals and fills them. First it brings your notes into one place, a folder in your own Google Drive or OneDrive. Then it searches them for what is blocking each goal, names the one bottleneck (the missing link), and shows the fix as a decision card with real options and the odds in plain words. You tap to choose, and it checks later whether your call held. Everything is set up in your own Claude and your own storage. The author cannot see your record.
 
 ## How to use it
 

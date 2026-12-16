@@ -2,7 +2,7 @@
   "name": "missing-links",
   "displayName": "Missing Links",
   "version": "0.2.10",
-  "description": "Find the one missing link between where you are and your goal, decide it with your own principles and real evidence, and check later whether it held. Carries the Missing Links connector, optional helpers (Notion, Asana, HubSpot) and the method's skills; Exa is added from Claude's connector directory. Use chat alone or save selected work in a private space on Azure in Singapore. Your own record folder is optional.",
+  "description": "Find the missing links in your goals and fill them. Claude brings your notes into one place in your own Google Drive or OneDrive, searches them for what is blocking each goal, names the one bottleneck, and shows the fix as a decision card you tap. It checks later whether each call held. Carries the Missing Links connector, optional helpers (Notion, Asana, HubSpot) and the method's skills; Exa is added from Claude's connector directory. Use chat alone or save selected work in a private space on Azure in Singapore.",
   "author": {
     "name": "Sami Mian"
   },
